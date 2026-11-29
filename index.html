@@ -1,0 +1,2992 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asie Avril 2028 — Préparation Voyage Équipe</title>
+
+  <!-- Typographies éditoriales : Cormorant Garamond pour les titres, Inter pour la lecture -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            ivoire: '#FAF7F2',
+            creme: '#F2ECE1',
+            pierre: '#E2D9C8',
+            encre: '#1A2421',
+            ardoise: '#4A5752',
+            brume: '#75827C',
+            sauge: '#2E6F5E',
+            saugeFonce: '#1F4E42',
+            terracotta: '#B85A3A',
+            terracottaFonce: '#8F4127',
+            orDoux: '#C59B4E',
+          },
+          boxShadow: {
+            editorial: '0 20px 50px -15px rgba(26, 36, 33, 0.12)',
+            flottant: '0 12px 32px -8px rgba(26, 36, 33, 0.18)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Défilement mono-information fluide et lisibilité éditoriale */
+    .snap-section {
+      scroll-snap-align: start;
+    }
+
+    @keyframes fonduEntree {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .anim-entree {
+      animation: fonduEntree 0.35s ease-out both;
+    }
+
+    .scrollbar-fin::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .scrollbar-fin::-webkit-scrollbar-thumb {
+      background: rgba(117, 130, 124, 0.35);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+
+<body class="bg-ivoire text-encre font-sans antialiased selection:bg-sauge/20 selection:text-encre overflow-x-hidden">
+
+  <!-- BARRE SUPÉRIEURE COMPACTE -->
+  <header id="barre-navigation" class="sticky top-0 z-40 bg-ivoire/90 backdrop-blur-md border-b border-pierre/80 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-2">
+      <!-- Accueil -->
+      <button
+        type="button"
+        onclick="naviguer('accueil')"
+        class="flex items-center gap-2.5 text-left group cursor-pointer shrink-0"
+        title="Retour à l'accueil"
+      >
+        <span class="w-2.5 h-2.5 rounded-full bg-sauge group-hover:scale-125 transition-transform"></span>
+        <span class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-encre">
+          Asie <span class="italic font-normal text-terracotta">2028</span>
+        </span>
+      </button>
+
+      <!-- Navigation principale vers les 3 grands chemins + Excursions dédiées -->
+      <nav aria-label="Navigation principale" class="flex items-center gap-1 sm:gap-2 overflow-x-auto scrollbar-fin py-1">
+        <button
+          type="button"
+          data-nav="voyage1"
+          onclick="naviguer('voyage1')"
+          class="nav-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition cursor-pointer whitespace-nowrap"
+        >
+          Voyage 1
+        </button>
+        <button
+          type="button"
+          data-nav="voyage2"
+          onclick="naviguer('voyage2')"
+          class="nav-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition cursor-pointer whitespace-nowrap"
+        >
+          Voyage 2
+        </button>
+        <button
+          type="button"
+          data-nav="excursions"
+          onclick="naviguer('excursions')"
+          class="nav-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition cursor-pointer whitespace-nowrap"
+        >
+          Excursions &amp; Visites
+        </button>
+        <button
+          type="button"
+          data-nav="comparatif"
+          onclick="naviguer('comparatif')"
+          class="nav-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition cursor-pointer whitespace-nowrap"
+        >
+          Comparatif &amp; Budget
+        </button>
+      </nav>
+
+      <!-- Actions rapides : Hébergement gratuit & Photo équipe -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          onclick="ouvrirModaleImage('equipe')"
+          class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-pierre bg-creme/70 hover:bg-creme text-xs font-medium text-encre transition cursor-pointer"
+          title="Modifier la photo de fond de l'accueil"
+        >
+          <span>Photo fond</span>
+        </button>
+        <button
+          type="button"
+          onclick="exporterConfigurationSite()"
+          class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-pierre bg-ivoire hover:bg-creme text-xs font-medium text-encre transition cursor-pointer"
+          title="Télécharger la configuration des images et choix"
+        >
+          <span>Sauver config</span>
+        </button>
+        <button
+          type="button"
+          onclick="ouvrirModaleHebergement(true)"
+          class="px-3 py-1.5 rounded-full bg-encre text-ivoire hover:bg-saugeFonce text-xs font-medium transition cursor-pointer whitespace-nowrap"
+        >
+          Héberger gratuit
+        </button>
+      </div>
+    </div>
+
+    <!-- Fil d'Ariane et bascule directe Voyage 1 / Voyage 2 hors accueil -->
+    <div id="fil-ariane-barre" class="hidden border-t border-pierre/60 bg-creme/65">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div id="fil-ariane-contenu" class="flex items-center gap-2 text-ardoise"></div>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="naviguer('voyage1')"
+            class="px-2.5 py-1 rounded-full border border-pierre bg-ivoire hover:border-sauge text-encre font-medium transition cursor-pointer"
+          >
+            Aller vers Voyage 1
+          </button>
+          <button
+            type="button"
+            onclick="naviguer('voyage2')"
+            class="px-2.5 py-1 rounded-full border border-pierre bg-ivoire hover:border-terracotta text-encre font-medium transition cursor-pointer"
+          >
+            Aller vers Voyage 2
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENEUR PRINCIPAL -->
+  <main id="app-root" class="min-h-[calc(100vh-4rem)]"></main>
+
+  <!-- PIED DE PAGE -->
+  <footer class="bg-encre text-ivoire/80 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div>
+        <p class="font-serif text-2xl text-ivoire">Projet Asie — Avril 2028</p>
+        <p class="text-xs sm:text-sm text-ivoire/65 mt-1">
+          Départ Milan Malpensa • 12 nuits sur place (blocs de 4 nuits) • Rythme doux, gastronomie &amp; confort
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          onclick="naviguer('accueil')"
+          class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-medium text-ivoire transition cursor-pointer"
+        >
+          Accueil
+        </button>
+        <button
+          type="button"
+          onclick="ouvrirModaleHebergement(true)"
+          class="px-4 py-2 rounded-full bg-sauge hover:bg-saugeFonce text-xs font-medium text-ivoire transition cursor-pointer"
+        >
+          Comment héberger gratuitement ?
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODALE : ÉDITION D'IMAGE EN DIRECT (URL OU FICHIER LOCAL) -->
+  <div id="modale-image" class="fixed inset-0 z-50 hidden items-center justify-center bg-encre/70 backdrop-blur-sm p-4">
+    <div class="bg-ivoire border border-pierre rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-flottant anim-entree">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-sauge font-semibold">Personnalisation visuelle</p>
+          <h3 id="modale-image-titre" class="font-serif text-2xl sm:text-3xl font-semibold text-encre mt-1">Modifier l'image</h3>
+        </div>
+        <button
+          type="button"
+          onclick="fermerModaleImage()"
+          class="w-9 h-9 rounded-full bg-creme hover:bg-pierre flex items-center justify-center text-encre font-semibold cursor-pointer"
+          aria-label="Fermer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-ardoise mt-3">
+        Importez votre propre photo depuis votre appareil (par exemple votre montage photo de l'équipe dans le décor du Vietnam) ou collez un lien d'image.
+      </p>
+
+      <div class="mt-5 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-ardoise mb-1.5">
+            Importer un fichier image (JPG, PNG, WEBP)
+          </label>
+          <input
+            id="input-fichier-image"
+            type="file"
+            accept="image/*"
+            onchange="gererUploadImage(event)"
+            class="block w-full text-xs text-ardoise file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-sauge file:text-ivoire hover:file:bg-saugeFonce cursor-pointer"
+          />
+        </div>
+
+        <div>
+          <label for="input-url-image" class="block text-xs font-semibold uppercase tracking-wider text-ardoise mb-1.5">
+            Ou coller l'adresse URL d'une image
+          </label>
+          <input
+            id="input-url-image"
+            type="url"
+            placeholder="https://..."
+            class="w-full px-4 py-2.5 rounded-xl bg-creme/70 border border-pierre text-sm text-encre focus:outline-none focus:border-sauge"
+          />
+        </div>
+
+        <div id="apercu-modale-image-box" class="rounded-2xl overflow-hidden border border-pierre bg-creme h-44 flex items-center justify-center">
+          <img id="apercu-modale-image" src="" alt="Aperçu" class="w-full h-full object-cover" />
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+        <button
+          type="button"
+          onclick="reinitialiserImageCourante()"
+          class="px-4 py-2 rounded-full border border-pierre text-xs font-medium text-ardoise hover:text-encre hover:bg-creme transition cursor-pointer"
+        >
+          Réinitialiser l'image par défaut
+        </button>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="fermerModaleImage()"
+            class="px-4 py-2 rounded-full border border-pierre text-xs font-medium text-encre hover:bg-creme transition cursor-pointer"
+          >
+            Annuler
+          </button>
+          <button
+            type="button"
+            onclick="validerUrlImage()"
+            class="px-5 py-2 rounded-full bg-sauge hover:bg-saugeFonce text-xs font-semibold text-ivoire transition cursor-pointer"
+          >
+            Appliquer l'image
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE : HÉBERGEMENT GRATUIT -->
+  <div id="modale-hebergement" class="fixed inset-0 z-50 hidden items-center justify-center bg-encre/70 backdrop-blur-sm p-4">
+    <div class="bg-ivoire border border-pierre rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 shadow-flottant anim-entree">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-terracotta font-semibold">Mise en ligne sans serveur</p>
+          <h3 class="font-serif text-3xl font-semibold text-encre mt-1">Héberger ce site gratuitement</h3>
+        </div>
+        <button
+          type="button"
+          onclick="ouvrirModaleHebergement(false)"
+          class="w-9 h-9 rounded-full bg-creme hover:bg-pierre flex items-center justify-center text-encre font-semibold cursor-pointer"
+          aria-label="Fermer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <p class="text-sm text-ardoise mt-3 leading-relaxed">
+        Ce site tient dans un seul fichier <code class="px-1.5 py-0.5 rounded bg-creme text-encre font-semibold">index.html</code> (à placer dans <code class="px-1.5 py-0.5 rounded bg-creme text-encre font-semibold">Bureau &gt; Vietnam site</code>, à côté du dossier <code class="px-1.5 py-0.5 rounded bg-creme text-encre font-semibold">images</code>). Vous pouvez le publier gratuitement en quelques minutes et envoyer le lien à vos amis :
+      </p>
+
+      <div class="mt-5 space-y-3 text-sm">
+        <div class="p-4 rounded-2xl bg-creme/70 border border-pierre">
+          <p class="font-semibold text-encre">1. Netlify Drop (le plus rapide, sans ligne de commande)</p>
+          <p class="text-xs sm:text-sm text-ardoise mt-1">
+            Enregistrez le fichier sous le nom <code class="font-semibold text-encre">index.html</code>, ouvrez <strong>app.netlify.com/drop</strong>, glissez-déposez votre dossier ou fichier et partagez l'URL générée.
+          </p>
+        </div>
+        <div class="p-4 rounded-2xl bg-creme/70 border border-pierre">
+          <p class="font-semibold text-encre">2. GitHub Pages (gratuit et durable)</p>
+          <p class="text-xs sm:text-sm text-ardoise mt-1">
+            Créez un dépôt public sur GitHub, versez <code class="font-semibold text-encre">index.html</code> à la racine, puis allez dans <em>Settings → Pages</em> et activez la publication depuis la branche principale.
+          </p>
+        </div>
+        <div class="p-4 rounded-2xl bg-creme/70 border border-pierre">
+          <p class="font-semibold text-encre">3. Vercel ou Cloudflare Pages</p>
+          <p class="text-xs sm:text-sm text-ardoise mt-1">
+            Importez votre dépôt GitHub ou déployez votre projet statique gratuitement avec certificat HTTPS automatique.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-6 flex justify-end">
+        <button
+          type="button"
+          onclick="ouvrirModaleHebergement(false)"
+          class="px-5 py-2.5 rounded-full bg-encre hover:bg-saugeFonce text-xs font-semibold text-ivoire transition cursor-pointer"
+        >
+          Compris
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST DISCRET DE NOTIFICATION -->
+  <div id="toast-notif" class="fixed bottom-5 right-5 z-50 hidden max-w-sm px-4 py-3 rounded-2xl bg-encre text-ivoire text-xs sm:text-sm font-medium shadow-flottant border border-white/10"></div>
+
+  <script>
+    /**
+     * CANDIDATS LOCAUX EN PRIORITÉ (dossier ./images/ à côté de index.html)
+     * Si le fichier local est présent dans ./images/, il est utilisé ; sinon repli sur PHOTOS_DEFAUT.
+     */
+    const PHOTOS_LOCALES_PRIORITAIRES = {
+      equipe: './images/accueil site groupe.png',
+      voyage1Hero: './images/hanoi-accueil.jpg',
+      hanoi: './images/hanoi-center.jpg'
+    };
+
+    /**
+     * PHOTOS PAR DÉFAUT (sources Unsplash vérifiées + repli automatique vers placehold.co)
+     * Chaque clé peut être modifiée en direct par l'utilisateur via la modale d'édition.
+     */
+    const PHOTOS_DEFAUT = {
+      equipe: 'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1800&q=85',
+      voyage1Hero: 'https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1800&q=85',
+      voyage2Hero: 'https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1800&q=85',
+      hanoi: 'https://images.unsplash.com/photo-1509030450996-dd1a26dda07a?auto=format&fit=crop&w=1600&q=85',
+      lanha: 'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1600&q=85',
+      hoian: 'https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1600&q=85',
+      danang: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=85',
+      siemreap: 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1600&q=85',
+      gastronomie: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1400&q=80',
+      culture: 'https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1400&q=80',
+      detente: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1400&q=80'
+    };
+
+    const NOMS_ZONES_PHOTOS = {
+      equipe: 'Photo de fond de l\'accueil (équipe & Vietnam)',
+      voyage1Hero: 'Bannière Voyage 1 (100% Vietnam)',
+      voyage2Hero: 'Bannière Voyage 2 (Vietnam & Cambodge)',
+      hanoi: 'Étape Hanoï (Lac de l\'Ouest & Quartier Colonial)',
+      lanha: 'Étape Baie de Lan Hạ (Croisière 5★)',
+      hoian: 'Étape Hội An (Vieille Ville & Rizières)',
+      danang: 'Étape Đà Nẵng (Plage & Sơn Trà)',
+      siemreap: 'Étape Siem Reap / Angkor (Temples & Wat Bo)',
+      gastronomie: 'Visuel Gastronomie & Cours de cuisine',
+      culture: 'Visuel Culture & Découvertes',
+      detente: 'Visuel Détente, Plage & Spa'
+    };
+
+    /**
+     * BASE DES HÉBERGEMENTS (11 fiches issues du fichier V4 + 2 fiches Booking à Hanoï)
+     */
+    const HEBERGEMENTS = [
+      // Hanoï (Voyage 1)
+      {
+        id: 'HTL-HAN-01',
+        options: ['voyage1'],
+        etapeKey: 'hanoi',
+        zone: 'Hanoï (Lac de l\'Ouest)',
+        repere: 'Fondamental',
+        nom: 'InterContinental Hanoi Westlake',
+        standing: '5★ Luxe au calme',
+        prixDouble: 160,
+        prixPers: 80,
+        piscineSpa: 'Piscine extérieure & Spa (eau fraîche possible en avril)',
+        plus: [
+          'Sérénité immédiate après le vol depuis Milan',
+          'Pavillons élégants posés sur le Lac de l\'Ouest',
+          'Sunset Bar réputé au coucher du soleil'
+        ],
+        moins: [
+          'Pas de sortie à pied directe vers le Vieux Quartier',
+          'Budget plus soutenu'
+        ],
+        conseil: 'Idéal pour souffler au bord de l\'eau dès l\'arrivée sans subir l\'agitation urbaine.',
+        liens: {
+          officiel: 'https://hanoi.intercontinental.com/',
+          photos: 'https://www.google.com/search?q=InterContinental+Hanoi+Westlake+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=InterContinental+Hanoi+Westlake+room+tour',
+          carte: 'https://maps.google.com/?q=InterContinental+Hanoi+Westlake'
+        }
+      },
+      {
+        id: 'HTL-HAN-02',
+        options: ['voyage1'],
+        etapeKey: 'hanoi',
+        zone: 'Hanoï (Lac de l\'Ouest)',
+        repere: 'Fondamental',
+        nom: 'Pan Pacific Hanoi',
+        standing: '5★ Confort panoramique',
+        prixDouble: 135,
+        prixPers: 67.5,
+        piscineSpa: 'Piscine intérieure chauffée & Spa',
+        plus: [
+          'Piscine intérieure chauffée très rassurante en avril',
+          'Double vue panoramique sur les lacs d\'Hanoï',
+          'Tarif plus doux que l\'InterContinental'
+        ],
+        moins: [
+          'Style plus urbain / business',
+          'Voiture ou Grab requis pour rejoindre le centre'
+        ],
+        conseil: 'Très rassurant si la météo reste fraîche à Hanoï tout en gardant un grand confort.',
+        liens: {
+          officiel: 'https://www.panpacific.com/en/hotels-and-resorts/pp-hanoi.html',
+          photos: 'https://www.google.com/search?q=Pan+Pacific+Hanoi+pool+view+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=Pan+Pacific+Hanoi+hotel+tour',
+          carte: 'https://maps.google.com/?q=Pan+Pacific+Hanoi'
+        }
+      },
+      {
+        id: 'HTL-HAN-03',
+        options: ['voyage1'],
+        etapeKey: 'hanoi',
+        zone: 'Hanoï (Quartier Français)',
+        repere: 'Pépite méconnue',
+        nom: 'Hotel de l\'Opera Hanoi - MGallery',
+        standing: '5★ Boutique théâtral',
+        prixDouble: 145,
+        prixPers: 72.5,
+        piscineSpa: 'Piscine intérieure chauffée & Spa',
+        plus: [
+          'À quelques pas de l\'Opéra et des belles tables',
+          'Piscine intérieure chauffée',
+          'Décor théâtral et charme colonial'
+        ],
+        moins: [
+          'Moins d\'espaces extérieurs ouverts',
+          'Circulation urbaine animée autour de l\'hôtel'
+        ],
+        conseil: 'Pour ceux qui aiment rentrer à pied le soir dans un quartier élégant sans chercher la voiture.',
+        liens: {
+          officiel: 'https://all.accor.com/',
+          photos: 'https://www.google.com/search?q=Hotel+de+l+Opera+Hanoi+MGallery+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=Hotel+de+l+Opera+Hanoi+MGallery+tour',
+          carte: 'https://maps.google.com/?q=Hotel+de+l+Opera+Hanoi+MGallery'
+        }
+      },
+      {
+        id: 'HTL-HAN-04',
+        options: ['voyage1'],
+        etapeKey: 'hanoi',
+        zone: 'Hanoï (Centre)',
+        repere: 'Pépite méconnue',
+        nom: 'Peridot Grand Luxury Boutique Hotel',
+        standing: '5★ Boutique',
+        prixDouble: 95,
+        prixPers: 47.5,
+        piscineSpa: 'Piscine & Spa',
+        plus: [
+          'Tarif optimisé pour un 5 étoiles boutique',
+          'Service très attentionné et rooftop agréable',
+          'Excellente localisation'
+        ],
+        moins: [
+          'Cadre urbain sans grands jardins extérieurs'
+        ],
+        conseil: 'Excellent levier pour alléger le budget global d\'Hanoï sans sacrifier le standing.',
+        liens: {
+          officiel: 'https://peridotgrandhotel.com/',
+          photos: 'https://www.google.com/search?q=Peridot+Grand+Luxury+Boutique+Hotel+Hanoi+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=Peridot+Grand+Hotel+Hanoi+tour',
+          carte: 'https://maps.google.com/?q=Peridot+Grand+Luxury+Boutique+Hotel+Hanoi'
+        }
+      },
+      {
+        id: 'HTL-HAN-05',
+        options: ['voyage1'],
+        etapeKey: 'hanoi',
+        zone: 'Hanoï (Sélection Booking Éco #1)',
+        repere: 'Option économique',
+        nom: 'Hôtel Hanoï Sélection Booking #1',
+        standing: 'Charme & Budget doux',
+        prixDouble: 70,
+        prixPers: 35,
+        piscineSpa: 'Confort climatisé & services hôteliers',
+        plus: [
+          'Tarif très avantageux à 70 € la nuit (35 € / pers.)',
+          'Permet d\'alléger fortement le budget global du Voyage 1',
+          'Fiche complète consultable directement sur Booking'
+        ],
+        moins: [
+          'Prestations plus simples qu\'un grand resort 5 étoiles'
+        ],
+        conseil: 'Idéal si le groupe préfère garder du budget pour la croisière 5★ en baie de Lan Hạ ou les tables gastronomiques.',
+        liens: {
+          officiel: 'https://www.booking.com/Share-UFmSoj',
+          photos: 'https://www.booking.com/Share-UFmSoj',
+          video: 'https://www.youtube.com/results?search_query=Hanoi+boutique+hotel+tour',
+          carte: 'https://maps.google.com/?q=Hanoi+Vietnam'
+        }
+      },
+      {
+        id: 'HTL-HAN-06',
+        options: ['voyage1'],
+        etapeKey: 'hanoi',
+        zone: 'Hanoï (Sélection Booking Éco #2)',
+        repere: 'Option économique',
+        nom: 'Hôtel Hanoï Sélection Booking #2',
+        standing: 'Charme & Budget doux',
+        prixDouble: 70,
+        prixPers: 35,
+        piscineSpa: 'Confort climatisé & services hôteliers',
+        plus: [
+          'Tarif très doux à 70 € la nuit (35 € / pers.)',
+          'Alternative économique bien placée pour 2 nuits à Hanoï',
+          'Détails, avis et photos disponibles sur la fiche Booking'
+        ],
+        moins: [
+          'Standing plus sobre que les adresses 5★ du Lac de l\'Ouest'
+        ],
+        conseil: 'Seconde piste économique à comparer avec la sélection #1 pour optimiser le coût des deux nuits à Hanoï.',
+        liens: {
+          officiel: 'https://www.booking.com/Share-mTBBVV',
+          photos: 'https://www.booking.com/Share-mTBBVV',
+          video: 'https://www.youtube.com/results?search_query=Hanoi+hotel+review',
+          carte: 'https://maps.google.com/?q=Hanoi+Vietnam'
+        }
+      },
+
+      // Hội An (Voyages 1 & 2)
+      {
+        id: 'HTL-HOI-01',
+        options: ['voyage1', 'voyage2'],
+        etapeKey: 'hoian',
+        zone: 'Hội An',
+        repere: 'Fondamental',
+        nom: 'La Siesta Hoi An Resort & Spa',
+        standing: '4★+ / 5★ Charme',
+        prixDouble: 95,
+        prixPers: 47.5,
+        piscineSpa: '4 piscines (dont certaines tempérées) & Spa réputé',
+        plus: [
+          'Quatre piscines dont une d\'eau salée et un spa très réputé',
+          'Cadre apaisant entre jardins tropicaux et rizières',
+          'Excellent rapport charme / prix avec navette gratuite (5–6 min)'
+        ],
+        moins: [
+          'Navette ou voiture (6 min) nécessaire pour la vieille ville',
+          'Fréquentation soutenue en haute saison'
+        ],
+        conseil: 'L\'adresse équilibre : parfaite pour alterner balades sous les lanternes et après-midis piscine.',
+        liens: {
+          officiel: 'https://lasiestaresorts.com/',
+          photos: 'https://www.google.com/search?q=La+Siesta+Hoi+An+Resort+Spa+pool+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=La+Siesta+Hoi+An+Resort+Spa+tour',
+          carte: 'https://maps.google.com/?q=La+Siesta+Hoi+An+Resort+and+Spa'
+        }
+      },
+      {
+        id: 'HTL-HOI-02',
+        options: ['voyage1', 'voyage2'],
+        etapeKey: 'hoian',
+        zone: 'Hội An',
+        repere: 'Pépite méconnue',
+        nom: 'Little Hoi An. A Boutique Hotel & Spa',
+        standing: '4★+ Boutique',
+        prixDouble: 110,
+        prixPers: 55,
+        piscineSpa: 'Piscine & Spa',
+        plus: [
+          'Vieille ville accessible à ~6 minutes à pied',
+          'Situation agréable en bord de rivière',
+          'Ambiance intimiste à taille humaine'
+        ],
+        moins: [
+          'Piscine et espaces extérieurs plus compacts qu\'un grand resort'
+        ],
+        conseil: 'À privilégier pour flâner le soir dans les ruelles illuminées et rejoindre sa chambre à pied.',
+        liens: {
+          officiel: 'https://lhaghotels.com/hotels/littlehoian/',
+          photos: 'https://www.google.com/search?q=Little+Hoi+An+Boutique+Hotel+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=Little+Hoi+An+Boutique+Hotel+tour',
+          carte: 'https://maps.google.com/?q=Little+Hoi+An+Boutique+Hotel'
+        }
+      },
+      {
+        id: 'HTL-HOI-03',
+        options: ['voyage1', 'voyage2'],
+        etapeKey: 'hoian',
+        zone: 'Hội An',
+        repere: 'Fondamental',
+        nom: 'Anantara Hoi An Resort',
+        standing: '5★ Luxe Indochinois',
+        prixDouble: 230,
+        prixPers: 115,
+        piscineSpa: 'Piscine extérieure & Spa',
+        plus: [
+          'Standing 5 étoiles de grand prestige',
+          'Situé directement sur la rive de la rivière Thu Bồn',
+          'Accès à pied très aisé vers le cœur historique'
+        ],
+        moins: [
+          'Budget nettement plus élevé',
+          'Style plus classique'
+        ],
+        conseil: 'Pour s\'offrir une parenthèse grand luxe indochinois face à la rivière.',
+        liens: {
+          officiel: 'https://www.anantara.com/en/hoi-an/rooms',
+          photos: 'https://www.google.com/search?q=Anantara+Hoi+An+Resort+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=Anantara+Hoi+An+Resort+tour',
+          carte: 'https://maps.google.com/?q=Anantara+Hoi+An+Resort'
+        }
+      },
+
+      // Đà Nẵng (Voyages 1 & 2)
+      {
+        id: 'HTL-DAD-01',
+        options: ['voyage1', 'voyage2'],
+        etapeKey: 'danang',
+        zone: 'Đà Nẵng',
+        repere: 'Fondamental',
+        nom: 'Pullman Danang Beach Resort',
+        standing: '5★ Resort Bord de mer',
+        prixDouble: 175,
+        prixPers: 87.5,
+        piscineSpa: 'Grande piscine à débordement & Spa',
+        plus: [
+          'Accès direct sur la plage de sable clair',
+          'Grande piscine à débordement face à la mer',
+          'À 15 min de l\'aéroport, de Sơn Trà et des tables de fruits de mer'
+        ],
+        moins: [
+          'Front de mer urbain animé',
+          'Ambiance grand resort international'
+        ],
+        conseil: 'Une base ultra-pratique et confortable pour mixer plage, piscine et sorties courtes.',
+        liens: {
+          officiel: 'https://www.pullman-danang.com/',
+          photos: 'https://www.google.com/search?q=Pullman+Danang+Beach+Resort+pool+beach+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=Pullman+Danang+Beach+Resort+tour',
+          carte: 'https://maps.google.com/?q=Pullman+Danang+Beach+Resort'
+        }
+      },
+      {
+        id: 'HTL-DAD-02',
+        options: ['voyage1', 'voyage2'],
+        etapeKey: 'danang',
+        zone: 'Đà Nẵng',
+        repere: 'Pépite méconnue',
+        nom: 'Meliá Danang Beach Resort',
+        standing: '5★ Resort Jardin',
+        prixDouble: 160,
+        prixPers: 80,
+        piscineSpa: 'Plusieurs piscines & Spa',
+        plus: [
+          'Grand domaine verdoyant et aéré en bord de plage',
+          'Plusieurs bassins et atmosphère reposante',
+          'Tout proche des Montagnes de Marbre'
+        ],
+        moins: [
+          'Un peu plus éloigné du centre urbain de Đà Nẵng'
+        ],
+        conseil: 'Très agréable si l\'on privilégie les grands domaines verdoyants en direction de Hội An.',
+        liens: {
+          officiel: 'https://www.melia.com/en/hotels/vietnam/da-nang/melia-danang-beach-resort',
+          photos: 'https://www.google.com/search?q=Melia+Danang+Beach+Resort+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=Melia+Danang+Beach+Resort+tour',
+          carte: 'https://maps.google.com/?q=Melia+Danang+Beach+Resort'
+        }
+      },
+
+      // Siem Reap (Voyage 2)
+      {
+        id: 'HTL-REP-01',
+        options: ['voyage2'],
+        etapeKey: 'siemreap',
+        zone: 'Siem Reap (Quartier Wat Bo)',
+        repere: 'Fondamental',
+        nom: 'Viroth\'s Villa',
+        standing: '4★+ Boutique Chic',
+        prixDouble: 85,
+        prixPers: 42.5,
+        piscineSpa: 'Piscine ombragée & Spa',
+        plus: [
+          'Très bon rapport qualité / prix pour un boutique-hôtel raffiné',
+          'Cour intérieure végétalisée avec piscine ombragée',
+          'Quartier chic et paisible de Wat Bo, petit-déjeuner salué'
+        ],
+        moins: [
+          'Chaleur très forte à Siem Reap en avril (36–40 °C l\'après-midi)',
+          'Transport climatisé requis pour rejoindre les temples'
+        ],
+        conseil: 'Le refuge idéal pour se rafraîchir l\'après-midi après un réveil matinal aux temples d\'Angkor.',
+        liens: {
+          officiel: 'https://www.viroth-villa.com/',
+          photos: 'https://www.google.com/search?q=Viroths+Villa+Siem+Reap+pool+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=Viroths+Villa+Siem+Reap+tour',
+          carte: 'https://maps.google.com/?q=Viroths+Villa+Siem+Reap'
+        }
+      },
+      {
+        id: 'HTL-REP-02',
+        options: ['voyage2'],
+        etapeKey: 'siemreap',
+        zone: 'Siem Reap (Quartier Wat Bo)',
+        repere: 'Pépite méconnue',
+        nom: 'Viroth\'s Hotel',
+        standing: '5★ Boutique Iconique',
+        prixDouble: 130,
+        prixPers: 65,
+        piscineSpa: 'Piscine de 20 mètres & Spa',
+        plus: [
+          'Design années 1950–1960 très soigné',
+          'Grande piscine de 20 mètres bordée de végétation',
+          'Prestations 5 étoiles et service sur-mesure'
+        ],
+        moins: [
+          'Tarif supérieur à sa petite sœur Viroth\'s Villa'
+        ],
+        conseil: 'Un coup de cœur architectural pour les amateurs de design rétro soigné.',
+        liens: {
+          officiel: 'https://www.viroth-villa.com/',
+          photos: 'https://www.google.com/search?q=Viroths+Hotel+Siem+Reap+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=Viroths+Hotel+Siem+Reap+tour',
+          carte: 'https://maps.google.com/?q=Viroths+Hotel+Siem+Reap'
+        }
+      }
+    ];
+
+    /**
+     * CROISIÈRES 5★ BAIE DE LAN HẠ (Voyage 1 — 2 nuits / 3 jours en pension complète)
+     */
+    const CROISIERES_LAN_HA = [
+      {
+        id: 'CRZ-01',
+        repere: 'Fondamental',
+        nom: 'Capella Cruise (Baie de Lan Hạ)',
+        duree: '2 nuits / 3 jours — Pension complète',
+        prixPers: 245,
+        prixDouble: 490,
+        risqueSurvente: 'Faible à Modéré',
+        programme: 'Jour 1 : Embarquement, déjeuner gastronomique, navigation au cœur de Lan Hạ, barque en bambou ou détente, dîner. Jour 2 : Lagune calme et balade douce, atelier cuisine à bord, coucher de soleil, dîner. Jour 3 : Brunch matinal et retour au port.',
+        vigilance: 'Vérifier les inclusions exactes (boissons et transferts privés depuis Hanoï) ; brume légère ou brise possibles en avril.',
+        liens: {
+          officiel: 'https://www.capellacruise.com/',
+          photos: 'https://www.google.com/search?q=Capella+Cruise+Lan+Ha+Bay+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=Capella+Cruise+Lan+Ha+Bay',
+          carte: 'https://maps.google.com/?q=Lan+Ha+Bay+Vietnam'
+        }
+      },
+      {
+        id: 'CRZ-02',
+        repere: 'Fondamental',
+        nom: 'Orchid Trendy Cruise / Orchid Cruises',
+        duree: '2 nuits / 3 jours — Pension complète',
+        prixPers: 210,
+        prixDouble: 420,
+        risqueSurvente: 'Faible à Modéré',
+        programme: 'Jour 1 : Accueil, déjeuner à bord, criques paisibles de Lan Hạ, jacuzzi / détente sur le pont, dîner. Jour 2 : Excursion en barque locale ramée sans effort, cours de cuisine, dîner. Jour 3 : Matinée douce, brunch et débarquement.',
+        vigilance: 'Horaires soumis aux marées et aux autorisations maritimes ; clarifier les extras à bord (boissons, soins spa).',
+        liens: {
+          officiel: 'https://www.orchidcruises.com/',
+          photos: 'https://www.google.com/search?q=Orchid+Trendy+Cruise+Lan+Ha+Bay+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=Orchid+Trendy+Cruise+Lan+Ha+Bay',
+          carte: 'https://maps.google.com/?q=Lan+Ha+Bay+Vietnam'
+        }
+      },
+      {
+        id: 'CRZ-03',
+        repere: 'Pépite méconnue',
+        nom: 'Heritage Cruises Binh Chuan',
+        duree: '2 nuits / 3 jours — Pension complète',
+        prixPers: 225,
+        prixDouble: 450,
+        risqueSurvente: 'Modéré',
+        programme: 'Jour 1 : Embarquement sur un navire inspiré des paquebots indochinois des années 1930, navigation Lan Hạ / Cát Bà, dîner. Jour 2 : Sortie douce en baie, activités culturelles à bord, dîner. Jour 3 : Brunch et retour.',
+        vigilance: 'Ambiance artistique inspirée des années 1930 : vérifier les plans de pont et l\'emplacement des cabines.',
+        liens: {
+          officiel: 'https://heritagecruises.com/',
+          photos: 'https://www.google.com/search?q=Heritage+Cruises+Binh+Chuan+Lan+Ha+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=Heritage+Cruises+Lan+Ha+Bay',
+          carte: 'https://maps.google.com/?q=Lan+Ha+Bay+Vietnam'
+        }
+      }
+    ];
+
+    /**
+     * CATALOGUE DES 30 EXCURSIONS, VISITES & EXPÉRIENCES (Base V4)
+     */
+    const EXCURSIONS = [
+      // Hanoï (Voyage 1)
+      {
+        id: 'HAN-01',
+        voyages: ['voyage1'],
+        zone: 'Hanoï',
+        repere: 'Fondamental',
+        type: 'Balade',
+        titre: 'Rives du Lac de l\'Ouest & pauses cafés / glaces',
+        acces: 'À pied • 8 min depuis l\'hôtel',
+        duree: '1h30 – 2h',
+        creneauEffort: 'Fin d\'après-midi • Effort faible',
+        tarifPers: 0,
+        photoKey: 'hanoi',
+        accroche: 'L\'eau, les cafés au calme et l\'air du soir loin de l\'agitation du vieux centre.',
+        conseil: 'Rester vigilant lors de la traversée des avenues bordant le lac (flux de scooters).',
+        enchainement1: 'Table gastronomique (HAN-04) — 18 min en voiture',
+        enchainement2: 'Vincom Center Bà Triệu (HAN-03) — 22 min en voiture',
+        liens: {
+          photos: 'https://www.google.com/search?q=West+Lake+Hanoi+sunset+cafe+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=West+Lake+Hanoi+walk+cafes',
+          carte: 'https://maps.google.com/?q=West+Lake+Hanoi'
+        }
+      },
+      {
+        id: 'HAN-02',
+        voyages: ['voyage1'],
+        zone: 'Hanoï',
+        repere: 'Fondamental',
+        type: 'Culture',
+        titre: 'Quartier Colonial, Opéra & pause café à l\'œuf (Egg Coffee)',
+        acces: 'Voiture privée / Grab • 18 min',
+        duree: '2h30 – 3h',
+        creneauEffort: 'Matinée ou fin d\'après-midi • Marche douce',
+        tarifPers: 5,
+        photoKey: 'culture',
+        accroche: 'Façades élégantes, pauses assises autour du Sofitel Metropole et dégustation du célèbre café vietnamien à l\'œuf.',
+        conseil: 'Privilégier des adresses ombragées ou climatisées pour savourer la pause.',
+        enchainement1: 'Vincom Center Bà Triệu (HAN-03) — 10 min en voiture',
+        enchainement2: 'Table gastronomique (HAN-04) — 6 min en voiture / 15 min à pied',
+        liens: {
+          photos: 'https://www.google.com/search?q=Hanoi+Opera+House+egg+coffee+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=Hanoi+French+quarter+egg+coffee',
+          carte: 'https://maps.google.com/?q=Hanoi+Opera+House'
+        }
+      },
+      {
+        id: 'HAN-05',
+        voyages: ['voyage1'],
+        zone: 'Hanoï',
+        repere: 'Pépite méconnue',
+        type: 'Culture & Calme',
+        titre: 'Jardins du Musée des Beaux-Arts ou pagodes discrètes',
+        acces: 'Voiture privée / Grab • 16 min',
+        duree: '1h30 – 2h',
+        creneauEffort: 'Matinée ou après-midi • Parcours plat',
+        tarifPers: 3,
+        photoKey: 'culture',
+        accroche: 'Une respiration artistique et paisible loin des circuits touristiques ultra-courus.',
+        conseil: 'Vérifier les jours et horaires d\'ouverture avant le départ.',
+        enchainement1: 'Quartier Colonial (HAN-02) — 8 min en voiture',
+        enchainement2: 'Table gastronomique (HAN-04) — 10 min en voiture',
+        liens: {
+          photos: 'https://www.google.com/search?q=Vietnam+Fine+Arts+Museum+Hanoi+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=Vietnam+Fine+Arts+Museum+Hanoi',
+          carte: 'https://maps.google.com/?q=Vietnam+National+Museum+of+Fine+Arts+Hanoi'
+        }
+      },
+      {
+        id: 'HAN-03',
+        voyages: ['voyage1'],
+        zone: 'Hanoï',
+        repere: 'Fondamental',
+        type: 'Pause climatisée',
+        titre: 'Vincom Center Bà Triệu (galerie climatisée)',
+        acces: 'Voiture privée / Grab • 22 min',
+        duree: '1h30 – 2h30',
+        creneauEffort: 'Après-midi • Effort nul',
+        tarifPers: 0,
+        photoKey: 'detente',
+        accroche: 'Parenthèse climatisée, boutiques et cafés confortables sans contrainte.',
+        conseil: 'Option de repli idéale en cas d\'averse printanière ou d\'humidité à Hanoï.',
+        enchainement1: 'Quartier Colonial (HAN-02) — 10 min en voiture',
+        enchainement2: 'Table gastronomique (HAN-04) — 11 min en voiture',
+        liens: {
+          photos: 'https://www.google.com/search?q=Vincom+Center+Ba+Trieu+Hanoi+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=Vincom+Center+Ba+Trieu+Hanoi',
+          carte: 'https://maps.google.com/?q=Vincom+Center+Ba+Trieu+Hanoi'
+        }
+      },
+      {
+        id: 'HAN-04',
+        voyages: ['voyage1'],
+        zone: 'Hanoï',
+        repere: 'Fondamental',
+        type: 'Gastronomie',
+        titre: 'Table gastronomique & cuisine vietnamienne contemporaine',
+        acces: 'Voiture privée / Grab • 18 min',
+        duree: '2h',
+        creneauEffort: 'Soirée • Table assise',
+        tarifPers: 45,
+        photoKey: 'gastronomie',
+        accroche: 'Plaisir de table et saveurs vietnamiennes raffinées après une journée posée.',
+        conseil: 'Anticiper la réservation pour tout le groupe (adresses sélectionnées Guide Michelin Hanoï).',
+        enchainement1: 'Lac de l\'Ouest (HAN-01) — 18 min en voiture',
+        enchainement2: 'Quartier Colonial (HAN-02) — 6 min en voiture',
+        liens: {
+          photos: 'https://www.google.com/search?q=Hanoi+fine+dining+Vietnamese+cuisine+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=best+restaurants+Hanoi+food',
+          carte: 'https://guide.michelin.com/vn/en/hanoi-region/hanoi/restaurants'
+        }
+      },
+
+      // Baie de Lan Hạ (Voyage 1)
+      {
+        id: 'LAN-01',
+        voyages: ['voyage1'],
+        zone: 'Baie de Lan Hạ',
+        repere: 'Fondamental',
+        type: 'Excursion douce',
+        titre: 'Barque en bambou avec rameur local en lagune calme',
+        acces: 'Depuis la jonque • 5 min à pied + barque',
+        duree: '1h – 1h30',
+        creneauEffort: 'Après-midi • Effort nul',
+        tarifPers: 0,
+        photoKey: 'lanha',
+        accroche: 'Glisser au ras de l\'eau entre les pitons calcaires sans aucun effort physique (inclus dans la croisière).',
+        conseil: 'Horaire ajusté par l\'équipage selon les marées et la lumière.',
+        enchainement1: 'Détente sur le pont / Jacuzzi (LAN-02) — 5 min à bord',
+        enchainement2: 'Atelier cuisine & dîner (LAN-03) — 5 min à bord',
+        liens: {
+          photos: 'https://www.google.com/search?q=Lan+Ha+Bay+bamboo+boat+lagoon+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=Lan+Ha+Bay+bamboo+boat',
+          carte: 'https://maps.google.com/?q=Lan+Ha+Bay'
+        }
+      },
+      {
+        id: 'LAN-04',
+        voyages: ['voyage1'],
+        zone: 'Baie de Lan Hạ',
+        repere: 'Pépite méconnue',
+        type: 'Excursion sauvage',
+        titre: 'Crique isolée & abords de Việt Hải / île de Cát Bà',
+        acces: 'Annexe bateau + marche douce • 25 min',
+        duree: '2h30 – 3h30',
+        creneauEffort: 'Matinée • Effort faible à modéré',
+        tarifPers: 0,
+        photoKey: 'lanha',
+        accroche: 'S\'éloigner des routes de croisière classiques dans un décor karstique préservé (inclus).',
+        conseil: 'Prévoir des chaussures fermées légères et une bouteille d\'eau.',
+        enchainement1: 'Détente aquatique à bord (LAN-02) — 25 min bateau',
+        enchainement2: 'Dîner gastronomique à bord (LAN-03) — 25 min bateau',
+        liens: {
+          photos: 'https://www.google.com/search?q=Viet+Hai+village+Cat+Ba+Lan+Ha+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=Lan+Ha+Bay+Cat+Ba+cruise',
+          carte: 'https://maps.google.com/?q=Cat+Ba+Island+Vietnam'
+        }
+      },
+      {
+        id: 'LAN-02',
+        voyages: ['voyage1'],
+        zone: 'Baie de Lan Hạ',
+        repere: 'Fondamental',
+        type: 'Détente & Bien-être',
+        titre: 'Pont panoramique, jacuzzi / piscine & spa à bord',
+        acces: 'À bord de la jonque • 3 min à pied',
+        duree: '1h30 – 2h30',
+        creneauEffort: 'Après-midi • Détente absolue',
+        tarifPers: 0,
+        photoKey: 'detente',
+        accroche: 'Profiter du navire 5★ et du panorama sur les pains de sucre depuis les transats ou le jacuzzi.',
+        conseil: 'Prévoir un gilet léger pour la fin d\'après-midi sur le pont supérieur en avril.',
+        enchainement1: 'Atelier cuisine & dîner (LAN-03) — 3 min à bord',
+        enchainement2: 'Barque en bambou (LAN-01) — 5 min à bord',
+        liens: {
+          photos: 'https://www.google.com/search?q=Lan+Ha+Bay+cruise+pool+jacuzzi+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=Lan+Ha+Bay+luxury+cruise+deck',
+          carte: 'https://maps.google.com/?q=Lan+Ha+Bay'
+        }
+      },
+      {
+        id: 'LAN-03',
+        voyages: ['voyage1'],
+        zone: 'Baie de Lan Hạ',
+        repere: 'Fondamental',
+        type: 'Gastronomie',
+        titre: 'Atelier cuisine vietnamienne & dîner pension complète',
+        acces: 'À bord de la jonque • 3 min à pied',
+        duree: '2h',
+        creneauEffort: 'Fin d\'après-midi / Soirée • Convivial',
+        tarifPers: 0,
+        photoKey: 'gastronomie',
+        accroche: 'Moment convivial en groupe au coucher du soleil suivi d\'un dîner soigné (inclus dans la croisière).',
+        conseil: 'Signaler les éventuelles allergies ou préférences alimentaires dès l\'embarquement.',
+        enchainement1: 'Détente sur le pont (LAN-02) — 3 min à bord',
+        enchainement2: 'Barque en bambou (LAN-01) — 5 min à bord',
+        liens: {
+          photos: 'https://www.google.com/search?q=Vietnamese+cooking+class+cruise+dinner+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=Lan+Ha+Bay+cruise+dinner',
+          carte: 'https://maps.google.com/?q=Lan+Ha+Bay'
+        }
+      },
+
+      // Hội An (Voyages 1 & 2)
+      {
+        id: 'HOI-01',
+        voyages: ['voyage1', 'voyage2'],
+        zone: 'Hội An',
+        repere: 'Fondamental',
+        type: 'Culture & Balade',
+        titre: 'Vieille Ville UNESCO (Phố Cổ) & lanternes au bord de l\'eau',
+        acces: 'Navette hôtel + marche à plat • 6 min',
+        duree: '2h – 3h',
+        creneauEffort: 'Fin d\'après-midi / Soirée • Marche douce à plat',
+        tarifPers: 5,
+        photoKey: 'hoian',
+        accroche: 'L\'image iconique de Hội An : maisons marchandes ocre, pont japonais et lanternes illuminées sur la rivière Thu Bồn.',
+        conseil: 'Prévoir le ticket patrimonial (~5 €) pour entrer dans les maisons anciennes et temples.',
+        enchainement1: 'Food Tour nocturne privé (HOI-04) — 5 min à pied',
+        enchainement2: 'Tailleurs & cafés rizières (HOI-05) — 12 min à pied',
+        liens: {
+          photos: 'https://www.google.com/search?q=Hoi+An+ancient+town+lanterns+night+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=Hoi+An+lanterns+night+walk',
+          carte: 'https://whc.unesco.org/en/list/948/'
+        }
+      },
+      {
+        id: 'HOI-02',
+        voyages: ['voyage1', 'voyage2'],
+        zone: 'Hội An',
+        repere: 'Fondamental',
+        type: 'Excursion & Cuisine',
+        titre: 'Village maraîcher bio de Trà Quế, marché & cours de cuisine',
+        acces: 'Voiture privée • 12 min',
+        duree: '4h – 4h30',
+        creneauEffort: 'Matinée • Balade champêtre & atelier participatif',
+        tarifPers: 40,
+        photoKey: 'gastronomie',
+        accroche: 'Découverte des herbes aromatiques biologiques, visite du marché local, préparation des plats et déjeuner sur place.',
+        conseil: 'Prévoir chapeau et protection solaire légère en fin de matinée.',
+        enchainement1: 'Après-midi piscine & spa à l\'hôtel (HOI-03) — 12 min en voiture',
+        enchainement2: 'Tailleurs & cafés (HOI-05) — 10 min en voiture',
+        liens: {
+          photos: 'https://www.google.com/search?q=Tra+Que+vegetable+village+Hoi+An+cooking+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=Tra+Que+village+Hoi+An+cooking+class',
+          carte: 'https://maps.google.com/?q=Tra+Que+Vegetable+Village+Hoi+An'
+        }
+      },
+      {
+        id: 'HOI-07',
+        voyages: ['voyage1', 'voyage2'],
+        zone: 'Hội An',
+        repere: 'Pépite méconnue',
+        type: 'Excursion fluviale',
+        titre: 'Balade douce en bateau sur la rivière Thu Bồn à l\'heure dorée',
+        acces: 'Voiture courte + embarcadère • 8 min',
+        duree: '2h – 3h',
+        creneauEffort: 'Fin d\'après-midi • Effort nul',
+        tarifPers: 20,
+        photoKey: 'hoian',
+        accroche: 'Admirer les façades de Hội An et les villages riverains depuis l\'eau, loin de la foule des ruelles.',
+        conseil: 'Privilégier une embarcation traditionnelle à taille humaine.',
+        enchainement1: 'Vieille Ville (HOI-01) — 8 min en voiture',
+        enchainement2: 'Food Tour nocturne (HOI-04) — 10 min en voiture',
+        liens: {
+          photos: 'https://www.google.com/search?q=Thu+Bon+river+Hoi+An+sunset+boat+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=Hoi+An+Thu+Bon+river+sunset',
+          carte: 'https://maps.google.com/?q=Thu+Bon+River+Hoi+An'
+        }
+      },
+      {
+        id: 'HOI-03',
+        voyages: ['voyage1', 'voyage2'],
+        zone: 'Hội An',
+        repere: 'Fondamental',
+        type: 'Détente & Bien-être',
+        titre: 'Après-midi piscines, baignade & massages spa au resort',
+        acces: 'Sur place à l\'hôtel • 2 min à pied',
+        duree: '2h – 4h',
+        creneauEffort: 'Après-midi • Détente absolue',
+        tarifPers: 0,
+        photoKey: 'detente',
+        accroche: 'Faire une vraie pause fraîcheur aux heures les plus chaudes de la journée.',
+        conseil: 'Réserver les créneaux de massage en groupe dès l\'arrivée à l\'hôtel.',
+        enchainement1: 'Vieille Ville (HOI-01) — 6 min en navette',
+        enchainement2: 'Food Tour (HOI-04) — 6 min en navette',
+        liens: {
+          photos: 'https://www.google.com/search?q=La+Siesta+Hoi+An+pool+spa+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=Hoi+An+resort+pool+spa+relax',
+          carte: 'https://lasiestaresorts.com/'
+        }
+      },
+      {
+        id: 'HOI-04',
+        voyages: ['voyage1', 'voyage2'],
+        zone: 'Hội An',
+        repere: 'Fondamental',
+        type: 'Gastronomie',
+        titre: 'Food Tour nocturne privé & spécialités locales (5 à 6 haltes)',
+        acces: 'Navette hôtel + balade à plat • 6 min',
+        duree: '2h30 – 3h',
+        creneauEffort: 'Soirée • Dégustations assises et marche douce',
+        tarifPers: 35,
+        photoKey: 'gastronomie',
+        accroche: 'Déguster les incontournables de Hội An : nouilles cao lầu, bánh mì, raviolis white rose et crêpes bánh xèo.',
+        conseil: 'Le guide privé adapte le rythme et les plats selon les envies de chacun.',
+        enchainement1: 'Vieille Ville (HOI-01) — 5 min à pied',
+        enchainement2: 'Spectacle Lune Center (HOI-06) — 5 min en voiture',
+        liens: {
+          photos: 'https://www.google.com/search?q=Hoi+An+food+tour+cao+lau+banh+mi+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=Hoi+An+food+tour+street+food',
+          carte: 'https://maps.google.com/?q=Hoi+An+Ancient+Town'
+        }
+      },
+      {
+        id: 'HOI-05',
+        voyages: ['voyage1', 'voyage2'],
+        zone: 'Hội An',
+        repere: 'Fondamental',
+        type: 'Artisanat & Cafés',
+        titre: 'Maîtres tailleurs sur mesure & cafés cachés face aux rizières',
+        acces: 'À pied ou voiture • 5 min voiture / 15 min à pied',
+        duree: '2h – 3h',
+        creneauEffort: 'Matinée ou après-midi • Flânerie libre',
+        tarifPers: 0,
+        photoKey: 'hoian',
+        accroche: 'Confection de vêtements ou accessoires sur mesure en 24–48h et pause café au calme dans les rizières.',
+        conseil: 'Passer chez le tailleur dès le premier jour plein pour garder le temps d\'un essayage.',
+        enchainement1: 'Vieille Ville (HOI-01) — 5 min en voiture',
+        enchainement2: 'Piscine & Spa (HOI-03) — 5 min en voiture',
+        liens: {
+          photos: 'https://www.google.com/search?q=Hoi+An+rice+paddy+cafe+tailor+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=Hoi+An+tailor+rice+paddy+cafe',
+          carte: 'https://maps.google.com/?q=Hoi+An'
+        }
+      },
+      {
+        id: 'HOI-06',
+        voyages: ['voyage1', 'voyage2'],
+        zone: 'Hội An',
+        repere: 'Pépite méconnue',
+        type: 'Spectacle',
+        titre: 'Spectacle acrobatique et poétique au Hội An Lune Center',
+        acces: 'Voiture / navette • 8 min',
+        duree: '1h – 1h30',
+        creneauEffort: 'Soirée • Spectacle assis climatisé',
+        tarifPers: 30,
+        photoKey: 'culture',
+        accroche: 'Une création artistique vivante autour du bambou et des musiques traditionnelles vietnamiennes.',
+        conseil: 'Vérifier les jours de représentation selon la programmation de la semaine.',
+        enchainement1: 'Dîner / Food Tour (HOI-04) — 5 min en voiture',
+        enchainement2: 'Vieille Ville illuminée (HOI-01) — 5 min en voiture',
+        liens: {
+          photos: 'https://www.google.com/search?q=Hoi+An+Lune+Center+show+bamboo+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=Hoi+An+Lune+Center+show',
+          carte: 'https://maps.google.com/?q=Hoi+An+Lune+Center'
+        }
+      },
+
+      // Đà Nẵng (Voyages 1 & 2)
+      {
+        id: 'DAD-01',
+        voyages: ['voyage1', 'voyage2'],
+        zone: 'Đà Nẵng',
+        repere: 'Fondamental',
+        type: 'Culture & Panorama',
+        titre: 'Péninsule de Sơn Trà, Lady Buddha & Pagode Linh Ứng',
+        acces: 'Voiture privée / Grab • 15–20 min',
+        duree: '1h30 – 2h',
+        creneauEffort: 'Fin d\'après-midi • Accès plat en voiture',
+        tarifPers: 0,
+        photoKey: 'culture',
+        accroche: 'Vue panoramique sur toute la baie de Đà Nẵng autour de la statue monumentale de 67 mètres et des jardins de bonsaïs.',
+        conseil: 'Garder sacs et lunettes fermés à proximité des singes macaques de la péninsule.',
+        enchainement1: 'Dîner fruits de mer (DAD-04) — 15 min en voiture',
+        enchainement2: 'Pont du Dragon (DAD-05) — 15 min en voiture',
+        liens: {
+          photos: 'https://www.google.com/search?q=Lady+Buddha+Linh+Ung+Da+Nang+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=Lady+Buddha+Linh+Ung+Da+Nang',
+          carte: 'https://maps.google.com/?q=Lady+Buddha+Linh+Ung+Pagoda+Da+Nang'
+        }
+      },
+      {
+        id: 'DAD-02',
+        voyages: ['voyage1', 'voyage2'],
+        zone: 'Đà Nẵng',
+        repere: 'Fondamental',
+        type: 'Excursion & Grottes',
+        titre: 'Montagnes de Marbre (grottes, sanctuaires & ascenseur panoramique)',
+        acces: 'Sur la route entre Hội An et Đà Nẵng • 15 min du resort',
+        duree: '1h30 – 2h30',
+        creneauEffort: 'Matinée / Transfert • Ascenseur + escaliers facultatifs',
+        tarifPers: 3,
+        photoKey: 'culture',
+        accroche: 'Situées pile sur le trajet entre Hội An et le Pullman : l\'ascenseur panoramique évite la première montée.',
+        conseil: 'L\'exploration intérieure des grottes comporte quelques marches en pierre humides : chacun avance à son rythme.',
+        enchainement1: 'Installation plage & piscine (DAD-03) — 15 min en voiture',
+        enchainement2: 'Vieille Ville Hội An (HOI-01) — 25 min en voiture',
+        liens: {
+          photos: 'https://www.google.com/search?q=Marble+Mountains+Da+Nang+caves+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=Marble+Mountains+Da+Nang',
+          carte: 'https://maps.google.com/?q=Marble+Mountains+Da+Nang'
+        }
+      },
+      {
+        id: 'DAD-07',
+        voyages: ['voyage1', 'voyage2'],
+        zone: 'Đà Nẵng',
+        repere: 'Pépite méconnue',
+        type: 'Excursion panoramique',
+        titre: 'Col des Nuages (Hải Vân) & route côtière nord',
+        acces: 'Voiture privée avec chauffeur • 45–60 min',
+        duree: '3h30 – 4h30',
+        creneauEffort: 'Matinée • Voiture panoramique sans effort',
+        tarifPers: 15,
+        photoKey: 'danang',
+        accroche: 'L\'une des plus belles routes côtières d\'Asie entre mer de Chine méridionale et montagnes verdoyantes.',
+        conseil: 'À programmer par matinée bien dégagée pour profiter de la vue sur les deux baies.',
+        enchainement1: 'Plage & piscine au Pullman (DAD-03) — 50 min en voiture',
+        enchainement2: 'Fruits de mer (DAD-04) — 45 min en voiture',
+        liens: {
+          photos: 'https://www.google.com/search?q=Hai+Van+Pass+Da+Nang+view+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=Hai+Van+Pass+Da+Nang+drive',
+          carte: 'https://maps.google.com/?q=Hai+Van+Pass+Vietnam'
+        }
+      },
+      {
+        id: 'DAD-03',
+        voyages: ['voyage1', 'voyage2'],
+        zone: 'Đà Nẵng',
+        repere: 'Fondamental',
+        type: 'Balnéaire & Détente',
+        titre: 'Plage privée de My Khe, mer chaude (27–29 °C) & piscine à débordement',
+        acces: 'Sur place au resort • 2 min à pied',
+        duree: '2h – 4h',
+        creneauEffort: 'Journée libre • Farniente & baignade',
+        tarifPers: 0,
+        photoKey: 'danang',
+        accroche: 'Sable clair, mer naturellement chaude en avril, transats ombragés, spa et activités nautiques douces.',
+        conseil: 'Profiter des parasols et de l\'hydratation en milieu d\'après-midi.',
+        enchainement1: 'Sơn Trà / Lady Buddha (DAD-01) — 15 min en voiture',
+        enchainement2: 'Fruits de mer (DAD-04) — 10 min en voiture',
+        liens: {
+          photos: 'https://www.google.com/search?q=My+Khe+Beach+Da+Nang+water+activities+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=My+Khe+Beach+Da+Nang',
+          carte: 'https://maps.google.com/?q=My+Khe+Beach+Da+Nang'
+        }
+      },
+      {
+        id: 'DAD-04',
+        voyages: ['voyage1', 'voyage2'],
+        zone: 'Đà Nẵng',
+        repere: 'Fondamental',
+        type: 'Gastronomie',
+        titre: 'Poissons & fruits de mer grillés sur le front de mer ou table gastronomique',
+        acces: 'Voiture privée / Grab • 10 min',
+        duree: '2h',
+        creneauEffort: 'Soirée • Table assise',
+        tarifPers: 40,
+        photoKey: 'gastronomie',
+        accroche: 'Choix des poissons, crevettes et coquillages frais grillés face à l\'océan, ou grande table contemporaine.',
+        conseil: 'Faire confirmer le prix au poids avant la cuisson dans les restaurants de fruits de mer.',
+        enchainement1: 'Plage & piscine (DAD-03) — 10 min en voiture',
+        enchainement2: 'Pont du Dragon à 21h (DAD-05) — 8 min en voiture',
+        liens: {
+          photos: 'https://www.google.com/search?q=Da+Nang+seafood+restaurant+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=best+seafood+Da+Nang',
+          carte: 'https://maps.google.com/?q=Seafood+restaurants+Da+Nang'
+        }
+      },
+      {
+        id: 'DAD-05',
+        voyages: ['voyage1', 'voyage2'],
+        zone: 'Đà Nẵng',
+        repere: 'Fondamental',
+        type: 'Animation soirée',
+        titre: 'Spectacle de feu et d\'eau du Pont du Dragon (week-end à 21h00)',
+        acces: 'Voiture / Grab • 12 min',
+        duree: '1h – 1h30',
+        creneauEffort: 'Soirée (ven / sam / dim à 21h) • Observation',
+        tarifPers: 0,
+        photoKey: 'danang',
+        accroche: 'Animation nocturne ludique et spectaculaire au-dessus du fleuve Han avant un verre en terrasse.',
+        conseil: 'Uniquement les vendredis, samedis et dimanches à 21h00 précises.',
+        enchainement1: 'Dîner fruits de mer (DAD-04) — 8 min en voiture',
+        enchainement2: 'Vincom Plaza (DAD-06) — 6 min en voiture',
+        liens: {
+          photos: 'https://www.google.com/search?q=Dragon+Bridge+Da+Nang+fire+night+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=Dragon+Bridge+Da+Nang+fire+show',
+          carte: 'https://maps.google.com/?q=Dragon+Bridge+Da+Nang'
+        }
+      },
+      {
+        id: 'DAD-06',
+        voyages: ['voyage1', 'voyage2'],
+        zone: 'Đà Nẵng',
+        repere: 'Fondamental',
+        type: 'Pause climatisée',
+        titre: 'Vincom Plaza Ngô Quyền (galerie climatisée)',
+        acces: 'Voiture / Grab • 14 min',
+        duree: '1h30 – 2h',
+        creneauEffort: 'Après-midi • Effort nul',
+        tarifPers: 0,
+        photoKey: 'detente',
+        accroche: 'Espace climatisé pratique pour souffler ou faire quelques achats confortablement.',
+        conseil: 'Pratique en complément de la plage en milieu d\'après-midi.',
+        enchainement1: 'Pont du Dragon (DAD-05) — 6 min en voiture',
+        enchainement2: 'Restaurants (DAD-04) — 8 min en voiture',
+        liens: {
+          photos: 'https://www.google.com/search?q=Vincom+Plaza+Ngo+Quyen+Da+Nang+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=Vincom+Plaza+Da+Nang',
+          carte: 'https://maps.google.com/?q=Vincom+Plaza+Ngo+Quyen+Da+Nang'
+        }
+      },
+
+      // Siem Reap / Angkor (Voyage 2)
+      {
+        id: 'REP-01',
+        voyages: ['voyage2'],
+        zone: 'Siem Reap / Angkor',
+        repere: 'Fondamental',
+        type: 'Temples & Patrimoine',
+        titre: 'Angkor Vat aux premières lueurs (rythme anti-chaleur)',
+        acces: 'Minivan privé climatisé + guide • 20 min',
+        duree: '2h – 2h30',
+        creneauEffort: 'Très tôt (06h30 – 09h00) • Marche à la fraîche',
+        tarifPers: 0,
+        photoKey: 'siemreap',
+        accroche: 'Le chef-d\'œuvre monumental d\'Angkor dans la lumière dorée du matin avant la montée des températures (Pass 1j déjà inclus dans le socle).',
+        conseil: 'Tenue couvrant épaules et genoux obligatoire ; serviettes humides glacées dans le minivan.',
+        enchainement1: 'Le Bayon à Angkor Thom (REP-02) — 12 min en minivan',
+        enchainement2: 'Ta Prohm (REP-03) — 20 min en minivan',
+        liens: {
+          photos: 'https://www.google.com/search?q=Angkor+Wat+sunrise+morning+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=Angkor+Wat+morning+visit+tips',
+          carte: 'https://www.angkorenterprise.gov.kh/'
+        }
+      },
+      {
+        id: 'REP-02',
+        voyages: ['voyage2'],
+        zone: 'Siem Reap / Angkor',
+        repere: 'Fondamental',
+        type: 'Temples & Patrimoine',
+        titre: 'Le Bayon (Angkor Thom) & les tours aux visages géants',
+        acces: 'Minivan privé climatisé • 12 min depuis Angkor Vat',
+        duree: '1h15 – 1h45',
+        creneauEffort: 'Matinée (09h00 – 10h30) • Marche douce',
+        tarifPers: 0,
+        photoKey: 'siemreap',
+        accroche: 'Les célèbres tours sculptées de visages sereins au cœur de l\'ancienne cité royale d\'Angkor Thom.',
+        conseil: 'Eau fraîche, chapeau et crème solaire indispensables dès 9h30.',
+        enchainement1: 'Ta Prohm (REP-03) — 10 min en minivan',
+        enchainement2: 'Retour piscine ombragée à l\'hôtel (REP-04) — 25 min',
+        liens: {
+          photos: 'https://www.google.com/search?q=Bayon+Temple+Angkor+Thom+faces+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=Bayon+Temple+Angkor+Thom',
+          carte: 'https://maps.google.com/?q=Bayon+Temple+Siem+Reap'
+        }
+      },
+      {
+        id: 'REP-03',
+        voyages: ['voyage2'],
+        zone: 'Siem Reap / Angkor',
+        repere: 'Fondamental',
+        type: 'Temples & Nature',
+        titre: 'Ta Prohm : le temple enlacé par les racines géantes',
+        acces: 'Minivan privé climatisé • 10 min depuis le Bayon',
+        duree: '1h15 – 1h45',
+        creneauEffort: 'Fin de matinée (10h15 – 11h30) • Ombragé par les arbres',
+        tarifPers: 0,
+        photoKey: 'siemreap',
+        accroche: 'L\'alliance saisissante de la pierre khmère et des fromagers centenaires sous la canopée.',
+        conseil: 'Sol irrégulier par endroits ; retour à la piscine de l\'hôtel vers 11h30–12h00.',
+        enchainement1: 'Piscine ombragée & déjeuner au frais (REP-04) — 30 min',
+        enchainement2: 'Gastronomie khmère (REP-06) — 32 min',
+        liens: {
+          photos: 'https://www.google.com/search?q=Ta+Prohm+temple+roots+Siem+Reap+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=Ta+Prohm+temple+roots',
+          carte: 'https://maps.google.com/?q=Ta+Prohm+Temple+Siem+Reap'
+        }
+      },
+      {
+        id: 'REP-07',
+        voyages: ['voyage2'],
+        zone: 'Siem Reap / Angkor',
+        repere: 'Pépite méconnue',
+        type: 'Temples & Patrimoine',
+        titre: 'Banteay Srei (sculptures en grès rose) — Option 2e matinée douce',
+        acces: 'Minivan privé climatisé • 45 min',
+        duree: '3h30 – 4h30',
+        creneauEffort: 'Très tôt le matin (06h30 – 10h30) • Parcours plat',
+        tarifPers: 25,
+        photoKey: 'siemreap',
+        accroche: 'Surnommé la « Citadelle des Femmes », célèbre pour la finesse exceptionnelle de ses bas-reliefs en grès rose (inclut le supplément Pass Angkor 3 jours).',
+        conseil: 'À caler impérativement tôt le matin en avril pour profiter de la fraîcheur.',
+        enchainement1: 'Piscine ombragée & spa (REP-04) — 45 min',
+        enchainement2: 'Cuisine Wat Damnak (REP-06) — 50 min',
+        liens: {
+          photos: 'https://www.google.com/search?q=Banteay+Srei+temple+carvings+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=Banteay+Srei+temple+Siem+Reap',
+          carte: 'https://maps.google.com/?q=Banteay+Srei+Temple+Cambodia'
+        }
+      },
+      {
+        id: 'REP-04',
+        voyages: ['voyage2'],
+        zone: 'Siem Reap / Angkor',
+        repere: 'Fondamental',
+        type: 'Détente & Bien-être',
+        titre: 'Après-midi piscine ombragée, massage khmer & détente au frais',
+        acces: 'Sur place à Viroth\'s Villa • 2 min à pied',
+        duree: '2h30 – 4h30',
+        creneauEffort: 'Après-midi • Indispensable face aux 36–40 °C',
+        tarifPers: 0,
+        photoKey: 'detente',
+        accroche: 'Le réflexe clé à Siem Reap en avril : déjeuner calme, sieste au frais et baignade sous les arbres.',
+        conseil: 'Éviter toute visite extérieure entre 12h00 et 16h30.',
+        enchainement1: 'Artisans d\'Angkor (REP-05) — 12 min en tuk-tuk',
+        enchainement2: 'Dîner gastronomique khmer (REP-06) — 8 min en tuk-tuk',
+        liens: {
+          photos: 'https://www.google.com/search?q=Siem+Reap+boutique+hotel+pool+relax+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=Viroths+Villa+Siem+Reap+pool',
+          carte: 'https://www.viroth-villa.com/'
+        }
+      },
+      {
+        id: 'REP-05',
+        voyages: ['voyage2'],
+        zone: 'Siem Reap / Angkor',
+        repere: 'Fondamental',
+        type: 'Artisanat & Culture',
+        titre: 'Artisans d\'Angkor (ateliers de sculpture & boutique climatisée)',
+        acces: 'Voiture / tuk-tuk • 12 min',
+        duree: '1h15 – 1h45',
+        creneauEffort: 'Fin d\'après-midi • Parcours plat et ombragé',
+        tarifPers: 0,
+        photoKey: 'culture',
+        accroche: 'Découvrir les savoir-faire traditionnels cambodgiens (sculpture sur pierre et bois, laque, soie) sans effort.',
+        conseil: 'Vérifier les horaires d\'ouverture des ateliers de démonstration.',
+        enchainement1: 'Cuisine Wat Damnak (REP-06) — 10 min en voiture',
+        enchainement2: 'Retour hôtel (REP-04) — 12 min en voiture',
+        liens: {
+          photos: 'https://www.google.com/search?q=Artisans+Angkor+Siem+Reap+workshops+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=Artisans+Angkor+Siem+Reap',
+          carte: 'https://maps.google.com/?q=Artisans+Angkor+Siem+Reap'
+        }
+      },
+      {
+        id: 'REP-06',
+        voyages: ['voyage2'],
+        zone: 'Siem Reap / Angkor',
+        repere: 'Fondamental',
+        type: 'Gastronomie',
+        titre: 'Table gastronomique khmère contemporaine (ex. Cuisine Wat Damnak)',
+        acces: 'Voiture / tuk-tuk • 8 min depuis Wat Bo',
+        duree: '2h',
+        creneauEffort: 'Soirée • Table assise',
+        tarifPers: 55,
+        photoKey: 'gastronomie',
+        accroche: 'Une des tables les plus réputées du Cambodge pour clôturer la journée autour d\'une cuisine khmère revisitée.',
+        conseil: 'Réservation conseillée plusieurs semaines à l\'avance (fermé le dimanche).',
+        enchainement1: 'Retour Viroth\'s Villa (REP-04) — 8 min en voiture',
+        enchainement2: 'Artisans d\'Angkor (REP-05) — 10 min en voiture',
+        liens: {
+          photos: 'https://www.google.com/search?q=Cuisine+Wat+Damnak+Siem+Reap+dishes+photos&tbm=isch',
+          video: 'https://www.youtube.com/results?search_query=Cuisine+Wat+Damnak+Siem+Reap',
+          carte: 'https://cuisinewatdamnak.com/'
+        }
+      }
+    ];
+
+    /**
+     * DONNÉES STRUCTURÉES DES DEUX VOYAGES (sans acronymes bruts, explications complètes)
+     */
+    const VOYAGES = {
+      voyage1: {
+        id: 'voyage1',
+        badge: 'Proposition A • 100% Vietnam',
+        titre: 'Voyage 1 : Hanoï, Baie de Lan Hạ, Hội An & Đà Nẵng',
+        accroche: 'Un parcours fluide du Nord au Centre du Vietnam avec vol aller-retour via Abu Dhabi (Etihad Airways), deux nuits en jonque 5★ dans la baie sauvage de Lan Hạ, et huit nuits entre culture aux lanternes et plage de sable clair.',
+        heroPhotoKey: 'voyage1Hero',
+        resumeCourt: 'Hanoï • Baie de Lan Hạ • Hội An • Đà Nẵng',
+        pointsForts: [
+          { titre: 'Vol aller-retour Etihad Airways (750 €)', texte: 'Départ Milan Malpensa → Hanoï (1 escale à Abu Dhabi, ~14h50 aller et ~15h25 retour) pour alléger le budget aérien.' },
+          { titre: 'Climat printanier & sec (21–31 °C)', texte: 'Douceur printanière à Hanoï et en baie de Lan Hạ (21–27 °C), puis soleil sec et mer chaude à 28 °C au Centre.' },
+          { titre: 'Zéro démarche de visa', texte: 'Exemption de visa au Vietnam pour tout séjour de moins de 45 jours (passeport valide 6 mois après le retour).' },
+          { titre: 'Croisière 5★ en pension complète', texte: 'Deux nuits au cœur des pains de sucre de la baie de Lan Hạ, bien plus paisible que la baie de Hạ Long voisine.' }
+        ],
+        transport: {
+          aller: 'Milan Malpensa → Hanoï Nội Bài avec Etihad Airways (1 escale à Abu Dhabi, ~14h50 au total)',
+          interieur: '1 seul vol intérieur court : Hải Phòng → Đà Nẵng (~1h15, aéroport à 45 min du port de croisière)',
+          retour: 'Đà Nẵng → Hanoï → Abu Dhabi → Milan Malpensa (~15h25 sur le tronçon long-courrier)',
+          coutVolsIntl: 750,
+          coutVolInterieur: 80,
+          transfertsVisas: 45,
+          repasEstimes: 350
+        },
+        etapes: [
+          {
+            key: 'hanoi',
+            numero: 'Étape 1 • 2 nuits (Jours 2 et 3)',
+            lieu: 'Hanoï — Lac de l\'Ouest & Quartier Colonial',
+            meteo: '21 – 27 °C • Printanier et doux',
+            photoKey: 'hanoi',
+            description: 'Installation au calme loin de l\'agitation du vieux centre. Récupération du décalage horaire autour du Lac de l\'Ouest, flânerie dans le quartier colonial français (Opéra, Sofitel Metropole), dégustation du célèbre café vietnamien à l\'œuf et dîner gastronomique.',
+            nuits: 2,
+            defaultHotelId: 'HTL-HAN-01',
+            isCroisiere: false
+          },
+          {
+            key: 'lanha',
+            numero: 'Étape 2 • 2 nuits (Jours 4 et 5)',
+            lieu: 'Baie de Lan Hạ — Croisière 5★ en pension complète',
+            meteo: '21 – 26 °C • Prévoir un gilet le soir sur le pont',
+            photoKey: 'lanha',
+            description: 'Transfert en limousine privée vers le port de Got (2h15) et embarquement sur une jonque 5 étoiles. Navigation silencieuse entre les pitons calcaires, balade en barque en bambou ramée par un habitant sans aucun effort, atelier cuisine à bord et couchers de soleil.',
+            nuits: 2,
+            defaultCroisiereId: 'CRZ-02',
+            isCroisiere: true
+          },
+          {
+            key: 'hoian',
+            numero: 'Étape 3 • 4 nuits (Jours 6 à 9)',
+            lieu: 'Hội An — Cité historique UNESCO & Villages maraîchers',
+            meteo: '28 – 31 °C • Chaud, sec et ensoleillé',
+            photoKey: 'hoian',
+            description: 'Vol court depuis Hải Phòng vers Đà Nẵng (1h15) évitant tout retour à Hanoï, puis 40 minutes de route vers Hội An. Quatre nuits pour savourer les ruelles illuminées de lanternes, le Food Tour nocturne privé, le cours de cuisine bio à Trà Quế, les tailleurs et les après-midis piscine.',
+            nuits: 4,
+            defaultHotelId: 'HTL-HOI-01',
+            isCroisiere: false
+          },
+          {
+            key: 'danang',
+            numero: 'Étape 4 • 4 nuits (Jours 10 à 13)',
+            lieu: 'Đà Nẵng — Plage de My Khe & Péninsule de Sơn Trà',
+            meteo: '28 – 31 °C • Mer chaude à 27–29 °C',
+            photoKey: 'danang',
+            description: 'À seulement 35 minutes de route de Hội An (avec arrêt optionnel aux Montagnes de Marbre via l\'ascenseur panoramique). Quatre journées balnéaires face à l\'océan, visite facile de Lady Buddha sur la péninsule de Sơn Trà et festins de fruits de mer.',
+            nuits: 4,
+            defaultHotelId: 'HTL-DAD-01',
+            isCroisiere: false
+          }
+        ],
+        programmeJours: [
+          { jour: 'Jour 1', base: 'Vol aller', matin: 'Route vers Milan Malpensa (~3h15 via Fréjus) et enregistrement bagages.', soir: 'Décollage Etihad Airways vers Hanoï via Abu Dhabi (nuit en vol).' },
+          { jour: 'Jour 2', base: 'Hanoï (Nuit 1)', matin: 'Arrivée à Hanoï, transfert privé (35 min) vers l\'hôtel, installation et repos.', soir: 'Balade douce au bord du Lac de l\'Ouest et premier dîner vietnamien raffiné.' },
+          { jour: 'Jour 3', base: 'Hanoï (Nuit 2)', matin: 'Matinée calme piscine / spa. Découverte du Quartier Colonial et de l\'Opéra.', soir: 'Pause café à l\'œuf (Egg Coffee) et grande table gastronomique à Hanoï.' },
+          { jour: 'Jour 4', base: 'Lan Hạ (Nuit 3)', matin: 'Limousine privée vers le port de Got (2h15) et embarquement à 12h00.', soir: 'Déjeuner à bord, navigation au cœur des pitons de Lan Hạ et dîner sur le navire.' },
+          { jour: 'Jour 5', base: 'Lan Hạ (Nuit 4)', matin: 'Excursion en barque en bambou ramée par un local dans une lagune isolée.', soir: 'Atelier cuisine sur le pont, jacuzzi / détente face au coucher du soleil et dîner.' },
+          { jour: 'Jour 6', base: 'Hội An (Nuit 5)', matin: 'Débarquement 10h30, transfert Hải Phòng (45 min) et vol direct vers Đà Nẵng (1h15).', soir: 'Transfert privé (40 min) vers Hội An, installation au resort et baignade.' },
+          { jour: 'Jour 7', base: 'Hội An (Nuit 6)', matin: 'Réveil en douceur, petit-déjeuner et détente autour des piscines.', soir: 'Balade dans la vieille ville UNESCO (Phố Cổ) et Food Tour nocturne privé sous les lanternes.' },
+          { jour: 'Jour 8', base: 'Hội An (Nuit 7)', matin: 'Visite du marché et cours de cuisine au village maraîcher bio de Trà Quế.', soir: 'Après-midi spa et massages à l\'hôtel ; dîner libre au bord de la rivière Thu Bồn.' },
+          { jour: 'Jour 9', base: 'Hội An (Nuit 8)', matin: 'Matinée libre : cafés dans les rizières ou essayage chez un maître tailleur.', soir: 'Piscine et option spectacle de cirque en bambou au Hội An Lune Center.' },
+          { jour: 'Jour 10', base: 'Đà Nẵng (Nuit 9)', matin: 'Trajet privé vers Đà Nẵng (35 min) avec arrêt optionnel aux Montagnes de Marbre.', soir: 'Installation au resort pieds dans l\'eau, plage privée et piscine à débordement.' },
+          { jour: 'Jour 11', base: 'Đà Nẵng (Nuit 10)', matin: 'Matinée farniente plage et piscine en bord de mer.', soir: 'Sortie facile en voiture vers Sơn Trà & Lady Buddha, puis dîner fruits de mer.' },
+          { jour: 'Jour 12', base: 'Đà Nẵng (Nuit 11)', matin: 'Journée 100 % détente : plage de My Khe, soins spa et cocktails.', soir: 'Table gastronomique ou restaurant de poissons grillés sur le front de mer.' },
+          { jour: 'Jour 13', base: 'Đà Nẵng (Nuit 12)', matin: 'Dernière journée complète au soleil : baignade et détente.', soir: 'Spectacle de feu et d\'eau du Pont du Dragon à 21h00 (si vendredi, samedi ou dimanche).' },
+          { jour: 'Jours 14–15', base: 'Retour Milan', matin: 'Matinée libre face à la mer, transfert aéroport (15 min) et vol retour via Hanoï et Abu Dhabi.', soir: 'Atterrissage à Milan Malpensa et retour en voiture avant le dimanche 30 avril 2028.' }
+        ],
+        conseils: [
+          'À Hanoï et en baie de Lan Hạ en avril (21–27 °C), l\'eau des piscines extérieures peut être un peu fraîche : prévoir un gilet léger pour les soirées sur le pont de la jonque.',
+          'Aucun visa n\'est nécessaire pour les ressortissants français/UE au Vietnam pour moins de 45 jours (vérifier que le passeport reste valide au moins 6 mois après le retour).',
+          'Télécharger l\'application Grab avant le départ pour commander des voitures climatisées à prix fixe sans négociation.'
+        ]
+      },
+
+      voyage2: {
+        id: 'voyage2',
+        badge: 'Proposition B • Centre Vietnam & Cambodge',
+        titre: 'Voyage 2 : Hội An, Đà Nẵng & Temples d\'Angkor',
+        accroche: 'Entre douceur du littoral vietnamien et merveilles du Cambodge. Trois escales de quatre nuits pour découvrir deux visages fascinants de l\'Asie du Sud-Est. Des paysages côtiers baignés de soleil au Vietnam jusqu\'aux temples majestueux d\'Angkor, ce voyage mêle évasion, découvertes culturelles et parenthèses de détente. Fin avril, le Cambodge connaît des températures particulièrement élevées : les visites des temples et des sites historiques seront privilégiées tôt le matin, lorsque la lumière est magnifique et la chaleur encore supportable, avant de consacrer les après-midi au repos, à la piscine et aux plaisirs de l\'hôtel, puis de retrouver l\'animation et les saveurs locales en soirée. Un itinéraire pensé pour conjuguer émerveillement, confort et douceur de vivre, sans multiplier les déplacements ni courir après les découvertes.',
+        heroPhotoKey: 'voyage2Hero',
+        resumeCourt: 'Hội An • Đà Nẵng • Siem Reap & Angkor',
+        pointsForts: [
+          { titre: 'Deux pays & deux cultures majeures', texte: 'L\'élégance historique et balnéaire du Centre Vietnam associée aux temples monumentaux d\'Angkor au Cambodge.' },
+          { titre: 'Trois bases égales de 4 nuits (4 + 4 + 4)', texte: 'On pose ses valises quatre nuits à chaque étape sans aucune étape urbaine fatigante (ni Hanoï ni Hô Chi Minh-Ville).' },
+          { titre: 'Rythme anti-chaleur calibré à Angkor', texte: 'Visites en minivan climatisé avec guide francophone entre 06h30 et 11h00, suivies d\'après-midis piscine ombragée et spa.' },
+          { titre: 'Vols 1 escale maximum', texte: 'Singapore Airlines via Singapour (1 escale aller et retour) + un seul vol régional direct de 1h20 vers Siem Reap.' }
+        ],
+        transport: {
+          aller: 'Milan Malpensa → Singapour → Đà Nẵng avec Singapore Airlines (1 escale fluide, ~17h au total)',
+          interieur: '1 seul vol régional direct : Đà Nẵng → Siem Reap avec Air Cambodia (~1h20, départ ~16h40)',
+          retour: 'Siem Reap → Singapour → Milan Malpensa avec Singapore Airlines (1 escale, ~17h30 au total)',
+          coutVolsIntl: 980,
+          coutVolInterieur: 125,
+          transfertsVisas: 110,
+          repasEstimes: 420
+        },
+        etapes: [
+          {
+            key: 'hoian',
+            numero: 'Étape 1 • 4 nuits (Jours 2 à 5)',
+            lieu: 'Hội An — Culture douce, lanternes & gastronomie',
+            meteo: '28 – 31 °C • Chaud, sec et lumineux',
+            photoKey: 'hoian',
+            description: 'Récupération du décalage horaire au rythme piétonnier de l\'ancienne cité marchande classée à l\'UNESCO. Balades sous les lanternes le soir, Food Tour privé, cours de cuisine au village biologique de Trà Quế, maîtres tailleurs et détente au bord des piscines.',
+            nuits: 4,
+            defaultHotelId: 'HTL-HOI-01',
+            isCroisiere: false
+          },
+          {
+            key: 'danang',
+            numero: 'Étape 2 • 4 nuits (Jours 6 à 9)',
+            lieu: 'Đà Nẵng — Balnéaire 5★ & Péninsule de Sơn Trà',
+            meteo: '28 – 31 °C • Mer et piscines à 27–29 °C',
+            photoKey: 'danang',
+            description: 'Transfert privé de 35 minutes (avec arrêt optionnel aux Montagnes de Marbre via l\'ascenseur). Quatre nuits les pieds dans l\'eau face à la plage de sable blanc, escapade facile vers Lady Buddha à Sơn Trà et dîners de fruits de mer grillés.',
+            nuits: 4,
+            defaultHotelId: 'HTL-DAD-01',
+            isCroisiere: false
+          },
+          {
+            key: 'siemreap',
+            numero: 'Étape 3 • 4 nuits (Jours 10 à 13)',
+            lieu: 'Siem Reap / Angkor — Temples mythiques & Art de vivre',
+            meteo: '36 – 40 °C l\'après-midi • Visites fraîches dès 06h30',
+            photoKey: 'siemreap',
+            description: 'Saut direct en avion (1h20) en fin d\'après-midi sans entamer votre dernière journée plage. Découverte matinale d\'Angkor Vat, du Bayon et de Ta Prohm avec guide francophone et serviettes glacées, puis après-midis repos sous les arbres de Viroth\'s Villa.',
+            nuits: 4,
+            defaultHotelId: 'HTL-REP-01',
+            isCroisiere: false
+          }
+        ],
+        programmeJours: [
+          { jour: 'Jours 1–2', base: 'Hội An (Nuit 1)', matin: 'Vol Milan → Singapour → Đà Nẵng (1 escale) avec Singapore Airlines.', soir: 'Transfert privé (40 min) vers Hội An, installation au resort, piscine et premier massage.' },
+          { jour: 'Jour 3', base: 'Hội An (Nuit 2)', matin: 'Réveil en douceur et détente au bord de la piscine d\'eau salée.', soir: 'Flânerie dans la vieille ville UNESCO (Phố Cổ) puis Food Tour nocturne privé sous les lanternes.' },
+          { jour: 'Jour 4', base: 'Hội An (Nuit 3)', matin: 'Cours de cuisine au village maraîcher bio de Trà Quế : herbes, préparation et déjeuner.', soir: 'Après-midi libre (piscine, spa ou tailleurs) et dîner libre au bord de la rivière Thu Bồn.' },
+          { jour: 'Jour 5', base: 'Hội An (Nuit 4)', matin: 'Matinée tranquille dans les cafés cachés des rizières ou balade douce.', soir: 'Détente à l\'hôtel et dernier dîner gastronomique à Hội An.' },
+          { jour: 'Jour 6', base: 'Đà Nẵng (Nuit 5)', matin: 'Trajet privé (35 min) vers Đà Nẵng avec arrêt optionnel aux Montagnes de Marbre.', soir: 'Installation au Pullman Danang Beach Resort, première baignade plage et piscine.' },
+          { jour: 'Jour 7', base: 'Đà Nẵng (Nuit 6)', matin: 'Sortie facile en voiture climatisée (1h30) vers la péninsule de Sơn Trà et Lady Buddha.', soir: 'Farniente plage/piscine, dîner fruits de mer et spectacle du Pont du Dragon à 21h00.' },
+          { jour: 'Jour 8', base: 'Đà Nẵng (Nuit 7)', matin: 'Journée 100 % détente : plage de My Khe, piscine à débordement, spa et cocktails.', soir: 'Dîner gastronomique ou soirée détendue en bord de mer.' },
+          { jour: 'Jour 9', base: 'Đà Nẵng (Nuit 8)', matin: 'Journée libre chill et baignade dans l\'eau chaude au resort.', soir: 'Dernier coucher de soleil sur la plage et dîner tranquille.' },
+          { jour: 'Jour 10', base: 'Siem Reap (Nuit 9)', matin: 'Matinée piscine et déjeuner au Pullman ; départ vers l\'aéroport à 14h00 (15 min).', soir: 'Vol direct Air Cambodia (16h40–18h00) vers Siem Reap + transfert privé vers Viroth\'s Villa.' },
+          { jour: 'Jour 11', base: 'Siem Reap (Nuit 10)', matin: 'Matinée Angkor (06h30–11h30) en minivan climatisé : Angkor Vat, Le Bayon et Ta Prohm.', soir: 'Retour à l\'hôtel avant la chaleur : déjeuner, piscine ombragée, massage khmer et dîner.' },
+          { jour: 'Jour 12', base: 'Siem Reap (Nuit 11)', matin: 'Grasse matinée piscine (ou 2e matinée douce à Banteay Srei / Ta Prohm si Pass 3 jours).', soir: 'Après-midi au frais (Artisans d\'Angkor) et dîner gastronomique khmer (Cuisine Wat Damnak).' },
+          { jour: 'Jour 13', base: 'Siem Reap (Nuit 12)', matin: 'Journée complète de repos et gastronomie : piscine, spa et cafés du quartier Wat Bo.', soir: 'Option Cirque Phare (spectacle vivant 1h) et dernier grand dîner d\'au revoir en groupe.' },
+          { jour: 'Jours 14–15', base: 'Retour Milan', matin: 'Dernier petit-déjeuner et transfert privé (1h10) vers l\'aéroport de Siem Reap.', soir: 'Vol retour via Singapour vers Milan Malpensa ; retour maison avant le dimanche 30 avril.' }
+        ],
+        conseils: [
+          'Au Cambodge fin avril (36–40 °C l\'après-midi), prévoir des vêtements légers en lin ou coton couvrant épaules et genoux (obligatoire dans les temples) et demander des serviettes humides glacées dans le minivan.',
+          'Pour le Cambodge, demander le e-Visa officiel en ligne 2 à 3 semaines avant le départ (~36 USD) et remplir la carte d\'arrivée numérique (Cambodia e-Arrival) dans les 7 jours avant l\'arrivée.',
+          'Emporter uniquement des billets en dollars américains (USD) neufs, sans aucune déchirure ni pli marqué : au Cambodge, les billets abîmés sont systématiquement refusés.'
+        ]
+      }
+    };
+
+    /**
+     * ÉTAT DYNAMIQUE DE L'APPLICATION (Persistant dans le navigateur)
+     */
+    const STORAGE_KEY = 'asie_2028_etat_v2';
+
+    const ETAT_INITIAL = {
+      route: 'accueil',
+      nbVoyageurs: 5,
+      coutVoitureMilanTotal: 145,
+      inclureRepas: false,
+      hotelsChoisis: {
+        voyage1: {
+          hanoi: 'HTL-HAN-01',
+          hoian: 'HTL-HOI-01',
+          danang: 'HTL-DAD-01'
+        },
+        voyage2: {
+          hoian: 'HTL-HOI-01',
+          danang: 'HTL-DAD-01',
+          siemreap: 'HTL-REP-01'
+        }
+      },
+      croisiereChoisie: 'CRZ-02',
+      excursionsSelectionnees: {
+        voyage1: ['HOI-02', 'HOI-04'],
+        voyage2: ['HOI-02', 'HOI-04', 'REP-06']
+      },
+      filtreExcursionsVoyage: 'tous',
+      filtreExcursionsZone: 'toutes',
+      filtreExcursionsRepere: 'tous',
+      photosPersonnalisees: {},
+      votes: {
+        voyage1: 0,
+        voyage2: 0
+      },
+      monVote: null
+    };
+
+    let ETAT = chargerEtat();
+    let editionPhotoKey = null;
+    let imageUploadEnAttente = null;
+
+    function chargerEtat() {
+      try {
+        const brut = localStorage.getItem(STORAGE_KEY);
+        if (!brut) {
+          return { ...JSON.parse(JSON.stringify(ETAT_INITIAL)), localesDesactivees: {} };
+        }
+        const sauvegarde = JSON.parse(brut);
+        return {
+          ...JSON.parse(JSON.stringify(ETAT_INITIAL)),
+          ...sauvegarde,
+          hotelsChoisis: {
+            voyage1: { ...ETAT_INITIAL.hotelsChoisis.voyage1, ...(sauvegarde.hotelsChoisis && sauvegarde.hotelsChoisis.voyage1 ? sauvegarde.hotelsChoisis.voyage1 : {}) },
+            voyage2: { ...ETAT_INITIAL.hotelsChoisis.voyage2, ...(sauvegarde.hotelsChoisis && sauvegarde.hotelsChoisis.voyage2 ? sauvegarde.hotelsChoisis.voyage2 : {}) }
+          },
+          excursionsSelectionnees: {
+            voyage1: Array.isArray(sauvegarde.excursionsSelectionnees && sauvegarde.excursionsSelectionnees.voyage1) ? sauvegarde.excursionsSelectionnees.voyage1 : [...ETAT_INITIAL.excursionsSelectionnees.voyage1],
+            voyage2: Array.isArray(sauvegarde.excursionsSelectionnees && sauvegarde.excursionsSelectionnees.voyage2) ? sauvegarde.excursionsSelectionnees.voyage2 : [...ETAT_INITIAL.excursionsSelectionnees.voyage2]
+          },
+          photosPersonnalisees: sauvegarde.photosPersonnalisees || {},
+          votes: { ...ETAT_INITIAL.votes, ...(sauvegarde.votes || {}) },
+          localesDesactivees: {}
+        };
+      } catch (e) {
+        return { ...JSON.parse(JSON.stringify(ETAT_INITIAL)), localesDesactivees: {} };
+      }
+    }
+
+    function sauvegarderEtat() {
+      try {
+        const copie = { ...ETAT };
+        delete copie.localesDesactivees;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(copie));
+      } catch (e) {
+        afficherToast('Stockage local saturé : utilisez plutôt un dossier local ./images/ ou une URL.');
+      }
+    }
+
+    function getPhoto(photoKey) {
+      if (ETAT.photosPersonnalisees && ETAT.photosPersonnalisees[photoKey]) {
+        return ETAT.photosPersonnalisees[photoKey];
+      }
+      if (PHOTOS_LOCALES_PRIORITAIRES[photoKey] && (!ETAT.localesDesactivees || !ETAT.localesDesactivees[photoKey])) {
+        return PHOTOS_LOCALES_PRIORITAIRES[photoKey];
+      }
+      return PHOTOS_DEFAUT[photoKey] || PHOTOS_DEFAUT.hoian;
+    }
+
+    function fallbackImg(imgEl, photoKey, label) {
+      try {
+        if (photoKey && PHOTOS_LOCALES_PRIORITAIRES[photoKey] && (!ETAT.localesDesactivees || !ETAT.localesDesactivees[photoKey])) {
+          if (!ETAT.localesDesactivees) ETAT.localesDesactivees = {};
+          ETAT.localesDesactivees[photoKey] = true;
+          imgEl.src = PHOTOS_DEFAUT[photoKey] || PHOTOS_DEFAUT.hoian;
+          return;
+        }
+        imgEl.onerror = null;
+        const texte = encodeURIComponent(label || 'Asie 2028');
+        imgEl.src = `https://placehold.co/1200x800/E2D9C8/1A2421?text=${texte}`;
+      } catch (e) {
+        imgEl.onerror = null;
+      }
+    }
+
+    function afficherToast(message) {
+      const toast = document.getElementById('toast-notif');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3600);
+    }
+
+    function naviguer(route) {
+      ETAT.route = route;
+      sauvegarderEtat();
+      rendrePage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function majNavigationEtFilAriane() {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const actif = btn.dataset.nav === ETAT.route;
+        if (actif) {
+          btn.className = 'nav-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-encre text-ivoire transition cursor-pointer whitespace-nowrap';
+        } else {
+          btn.className = 'nav-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-ardoise hover:text-encre hover:bg-creme transition cursor-pointer whitespace-nowrap';
+        }
+      });
+
+      const barreAriane = document.getElementById('fil-ariane-barre');
+      const contenuAriane = document.getElementById('fil-ariane-contenu');
+      if (!barreAriane || !contenuAriane) return;
+
+      if (ETAT.route === 'accueil') {
+        barreAriane.classList.add('hidden');
+      } else {
+        barreAriane.classList.remove('hidden');
+        const libelles = {
+          voyage1: 'Voyage 1 : 100% Vietnam',
+          voyage2: 'Voyage 2 : Centre Vietnam & Cambodge',
+          excursions: 'Toutes les Excursions & Visites',
+          comparatif: 'Comparatif & Calculateur Budget'
+        };
+        contenuAriane.innerHTML = `
+          <button type="button" onclick="naviguer('accueil')" class="hover:text-encre underline underline-offset-2 cursor-pointer">Accueil</button>
+          <span>/</span>
+          <span class="font-semibold text-encre">${libelles[ETAT.route] || ''}</span>
+        `;
+      }
+    }
+
+    function rendrePage() {
+      majNavigationEtFilAriane();
+      const root = document.getElementById('app-root');
+      if (!root) return;
+
+      if (ETAT.route === 'voyage1') {
+        root.innerHTML = genererVoyage('voyage1');
+      } else if (ETAT.route === 'voyage2') {
+        root.innerHTML = genererVoyage('voyage2');
+      } else if (ETAT.route === 'excursions') {
+        root.innerHTML = genererCatalogueExcursions();
+      } else if (ETAT.route === 'comparatif') {
+        root.innerHTML = genererComparatif();
+      } else {
+        root.innerHTML = genererAccueil();
+      }
+    }
+
+    /**
+     * CALCUL DYNAMIQUE DU COÛT PAR VOYAGE (selon hôtels choisis, croisière, excursions cochées, Milan & repas)
+     */
+    function calculerBudgetVoyage(voyageId) {
+      const v = VOYAGES[voyageId];
+      const nb = Math.max(1, Number(ETAT.nbVoyageurs) || 5);
+      const partMilan = Math.round((Number(ETAT.coutVoitureMilanTotal) || 0) / nb);
+
+      let totalHebergementsPers = 0;
+      const detailsEtapes = [];
+
+      v.etapes.forEach(etape => {
+        if (etape.isCroisiere) {
+          const crz = CROISIERES_LAN_HA.find(c => c.id === ETAT.croisiereChoisie) || CROISIERES_LAN_HA[1];
+          totalHebergementsPers += crz.prixPers;
+          detailsEtapes.push({
+            etape: etape.lieu,
+            nom: crz.nom,
+            nuits: etape.nuits,
+            coutPers: crz.prixPers,
+            note: 'Pension complète 2 nuits incluse'
+          });
+        } else {
+          const htlId = ETAT.hotelsChoisis[voyageId][etape.key] || etape.defaultHotelId;
+          const htl = HEBERGEMENTS.find(h => h.id === htlId) || HEBERGEMENTS.find(h => h.id === etape.defaultHotelId);
+          const sousTotal = Math.round(htl.prixPers * etape.nuits);
+          totalHebergementsPers += sousTotal;
+          detailsEtapes.push({
+            etape: etape.lieu,
+            nom: htl.nom,
+            nuits: etape.nuits,
+            coutPers: sousTotal,
+            note: `${htl.prixPers} € / pers. / nuit`
+          });
+        }
+      });
+
+      const idsExc = ETAT.excursionsSelectionnees[voyageId] || [];
+      let totalExcursionsPers = 0;
+      const detailsExcursions = [];
+      idsExc.forEach(id => {
+        const exc = EXCURSIONS.find(e => e.id === id);
+        if (exc && exc.voyages.includes(voyageId)) {
+          totalExcursionsPers += exc.tarifPers;
+          detailsExcursions.push(exc);
+        }
+      });
+
+      const socleFixePers =
+        v.transport.coutVolsIntl +
+        v.transport.coutVolInterieur +
+        totalHebergementsPers +
+        v.transport.transfertsVisas +
+        partMilan;
+
+      const repasPers = ETAT.inclureRepas ? v.transport.repasEstimes : 0;
+      const totalPers = socleFixePers + totalExcursionsPers + repasPers;
+      const totalGroupe = totalPers * nb;
+
+      return {
+        nb,
+        partMilan,
+        volsIntl: v.transport.coutVolsIntl,
+        volInterieur: v.transport.coutVolInterieur,
+        transfertsVisas: v.transport.transfertsVisas,
+        totalHebergementsPers,
+        detailsEtapes,
+        totalExcursionsPers,
+        detailsExcursions,
+        repasPers,
+        socleFixePers,
+        totalPers,
+        totalGroupe
+      };
+    }
+
+    /**
+     * VUE 1 : PAGE D'ACCUEIL ÉPURÉE (Photo de fond équipe + 3 grands accès + message récap)
+     */
+    function genererAccueil() {
+      return `
+        <section class="relative min-h-[82vh] flex flex-col justify-between overflow-hidden">
+          <!-- Photo principale en fond de site : ./images/accueil site groupe.png -->
+          <img
+            src="${getPhoto('equipe')}"
+            alt="L'équipe voyageurs au Vietnam — Avril 2028"
+            onerror="fallbackImg(this, 'equipe', 'Asie Avril 2028')"
+            class="absolute inset-0 w-full h-full object-cover object-center"
+          />
+          <div class="absolute inset-0 bg-gradient-to-b from-encre/60 via-encre/45 to-encre/85"></div>
+
+          <!-- Bouton discret en haut à droite pour changer la photo d'équipe -->
+          <div class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-10 pt-6 flex justify-between items-center">
+            <span class="px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-ivoire text-xs font-medium tracking-wide">
+              Avril 2028 • 12 nuits sur place
+            </span>
+            <button
+              type="button"
+              onclick="ouvrirModaleImage('equipe')"
+              class="px-3.5 py-1.5 rounded-full bg-encre/70 hover:bg-encre text-ivoire border border-white/25 backdrop-blur-md text-xs font-medium transition cursor-pointer"
+            >
+              Changer la photo de fond
+            </button>
+          </div>
+
+          <!-- Centre : Titre & 3 gros accès visuels (destinations uniquement, sans prix) -->
+          <div class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-14 my-auto">
+            <div class="max-w-3xl">
+              <p class="text-xs sm:text-sm uppercase tracking-[0.25em] text-orDoux font-semibold">
+                Carnet de préparation collectif
+              </p>
+              <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-semibold text-ivoire leading-[1.05] mt-2">
+                Notre prochain voyage en Asie — Avril 2028
+              </h1>
+            </div>
+
+            <!-- 3 gros blocs de navigation -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mt-8 sm:mt-12">
+              <!-- Gros bouton Voyage 1 -->
+              <button
+                type="button"
+                onclick="naviguer('voyage1')"
+                class="group text-left p-6 sm:p-8 rounded-3xl bg-ivoire/95 hover:bg-ivoire text-encre shadow-editorial transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between min-h-[190px]"
+              >
+                <div>
+                  <span class="inline-block px-3 py-1 rounded-full bg-sauge/15 text-saugeFonce text-[11px] font-semibold uppercase tracking-wider">
+                    Voyage 1 • 100% Vietnam
+                  </span>
+                  <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-encre mt-3 leading-snug">
+                    Hanoï • Baie de Lan Hạ • Hội An • Đà Nẵng
+                  </h2>
+                </div>
+                <div class="mt-6 pt-3 border-t border-pierre flex items-center justify-between text-xs font-semibold text-saugeFonce">
+                  <span>Explorer l'itinéraire</span>
+                  <span class="group-hover:translate-x-1 transition-transform">→</span>
+                </div>
+              </button>
+
+              <!-- Gros bouton Voyage 2 -->
+              <button
+                type="button"
+                onclick="naviguer('voyage2')"
+                class="group text-left p-6 sm:p-8 rounded-3xl bg-ivoire/95 hover:bg-ivoire text-encre shadow-editorial transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between min-h-[190px]"
+              >
+                <div>
+                  <span class="inline-block px-3 py-1 rounded-full bg-terracotta/15 text-terracottaFonce text-[11px] font-semibold uppercase tracking-wider">
+                    Voyage 2 • Vietnam &amp; Cambodge
+                  </span>
+                  <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-encre mt-3 leading-snug">
+                    Hội An • Đà Nẵng • Siem Reap &amp; Angkor
+                  </h2>
+                </div>
+                <div class="mt-6 pt-3 border-t border-pierre flex items-center justify-between text-xs font-semibold text-terracottaFonce">
+                  <span>Explorer l'itinéraire</span>
+                  <span class="group-hover:translate-x-1 transition-transform">→</span>
+                </div>
+              </button>
+
+              <!-- Gros bouton Comparatif & Budget -->
+              <button
+                type="button"
+                onclick="naviguer('comparatif')"
+                class="group text-left p-6 sm:p-8 rounded-3xl bg-encre/90 hover:bg-encre text-ivoire border border-white/20 shadow-editorial transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between min-h-[190px]"
+              >
+                <div>
+                  <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-orDoux text-[11px] font-semibold uppercase tracking-wider">
+                    Arbitrage &amp; Vote
+                  </span>
+                  <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ivoire mt-3 leading-snug">
+                    Comparatif, Excursions &amp; Simulateur Budget
+                  </h2>
+                </div>
+                <div class="mt-6 pt-3 border-t border-white/15 flex items-center justify-between text-xs font-semibold text-orDoux">
+                  <span>Comparer &amp; voter</span>
+                  <span class="group-hover:translate-x-1 transition-transform">→</span>
+                </div>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TEXTE ÉDITORIAL SOUS LES BOUTONS DE CHOIX DE VOYAGE -->
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20">
+          <div class="rounded-3xl bg-creme/80 border border-pierre p-8 sm:p-12 shadow-sm text-center">
+            <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-encre leading-tight">
+              Avril 2028, une nouvelle aventure à imaginer ensemble !
+            </h2>
+            <div class="mt-6 space-y-4 text-sm sm:text-base text-ardoise leading-relaxed">
+              <p>
+                Deux voyages, deux ambiances, des paysages incroyables, des expériences à vivre et une multitude de possibilités à découvrir. Mais lequel nous fera le plus rêver ?
+              </p>
+              <p>
+                Bienvenue dans notre espace dédié à la construction de ce futur voyage. Ici, chaque proposition prend vie à travers ses destinations, ses hébergements, ses excursions, ses découvertes, ses plaisirs gourmands et ses petits moments de détente.
+              </p>
+              <p>
+                <strong class="text-encre font-semibold">L'objectif ?</strong> Vous permettre de vous projeter concrètement dans chaque aventure : découvrir ce qui nous attend, visualiser les étapes, explorer les activités possibles, comparer les expériences et se faire une idée du budget.
+              </p>
+              <p>
+                Hôtels de charme ou séjours d'exception, journées d'exploration ou parenthèses de détente, incontournables ou petites pépites méconnues... chaque détail est là pour donner vie aux possibilités.
+              </p>
+              <p>
+                Rien n'est figé, tout est imaginable ! Les idées peuvent évoluer, les activités s'ajuster et les envies de chacun trouver leur place.
+              </p>
+              <p class="font-serif italic text-xl sm:text-2xl text-encre pt-2">
+                Alors, laissez-vous guider, explorez les deux voyages et imaginez déjà les souvenirs que nous pourrions créer ensemble...
+              </p>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /**
+     * VUE 2 & 3 : DÉTAIL COMPLET D'UN VOYAGE EN DÉFILEMENT MONO-INFORMATION
+     */
+    function genererVoyage(voyageId) {
+      const v = VOYAGES[voyageId];
+      const autreVoyageId = voyageId === 'voyage1' ? 'voyage2' : 'voyage1';
+      const autreLabel = voyageId === 'voyage1'
+        ? 'Basculer vers Voyage 2 (Vietnam & Cambodge)'
+        : 'Basculer vers Voyage 1 (100% Vietnam)';
+      const budget = calculerBudgetVoyage(voyageId);
+      const excursionsDuVoyage = EXCURSIONS.filter(e => e.voyages.includes(voyageId));
+
+      return `
+        <div class="anim-entree">
+          <!-- 1. BANNIÈRE PLEIN ÉCRAN DU VOYAGE -->
+          <section class="relative min-h-[68vh] flex items-end overflow-hidden snap-section">
+            <img
+              src="${getPhoto(v.heroPhotoKey)}"
+              alt="${v.titre}"
+              onerror="fallbackImg(this, '${v.heroPhotoKey}', '${v.id}')"
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-encre via-encre/55 to-encre/25"></div>
+
+            <div class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-16">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                <span class="px-4 py-1.5 rounded-full bg-ivoire/95 text-encre text-xs font-semibold uppercase tracking-wider">
+                  ${v.badge}
+                </span>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onclick="ouvrirModaleImage('${v.heroPhotoKey}')"
+                    class="px-3.5 py-1.5 rounded-full bg-encre/70 hover:bg-encre text-ivoire border border-white/25 text-xs font-medium transition cursor-pointer"
+                  >
+                    Modifier photo bannière
+                  </button>
+                  <button
+                    type="button"
+                    onclick="naviguer('${autreVoyageId}')"
+                    class="px-4 py-1.5 rounded-full bg-orDoux hover:bg-amber-500 text-encre text-xs font-semibold transition cursor-pointer"
+                  >
+                    ${autreLabel} →
+                  </button>
+                </div>
+              </div>
+
+              <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-semibold text-ivoire max-w-4xl leading-tight">
+                ${v.titre}
+              </h1>
+              <p class="text-sm sm:text-base text-ivoire/90 max-w-4xl mt-4 leading-relaxed">
+                ${v.accroche}
+              </p>
+
+              <!-- Repères chiffrés dynamiques -->
+              <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-8">
+                <div class="p-4 rounded-2xl bg-white/12 backdrop-blur-md border border-white/15">
+                  <p class="text-[11px] uppercase tracking-wider text-ivoire/70">Durée sur place</p>
+                  <p class="font-serif text-2xl sm:text-3xl font-semibold text-ivoire mt-0.5">12 nuits</p>
+                  <p class="text-xs text-ivoire/75 mt-0.5">15 au 29 avril 2028</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/12 backdrop-blur-md border border-white/15">
+                  <p class="text-[11px] uppercase tracking-wider text-ivoire/70">Base fixe / pers.</p>
+                  <p class="font-serif text-2xl sm:text-3xl font-semibold text-orDoux mt-0.5">~${budget.socleFixePers.toLocaleString('fr-FR')} €</p>
+                  <p class="text-xs text-ivoire/75 mt-0.5">Vols + Hôtels choisis + Milan</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/12 backdrop-blur-md border border-white/15">
+                  <p class="text-[11px] uppercase tracking-wider text-ivoire/70">Total avec options</p>
+                  <p class="font-serif text-2xl sm:text-3xl font-semibold text-ivoire mt-0.5">~${budget.totalPers.toLocaleString('fr-FR')} €</p>
+                  <p class="text-xs text-ivoire/75 mt-0.5">${budget.detailsExcursions.length} activité(s) cochée(s)</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/12 backdrop-blur-md border border-white/15">
+                  <p class="text-[11px] uppercase tracking-wider text-ivoire/70">Total groupe (${budget.nb} pers.)</p>
+                  <p class="font-serif text-2xl sm:text-3xl font-semibold text-ivoire mt-0.5">~${budget.totalGroupe.toLocaleString('fr-FR')} €</p>
+                  <p class="text-xs text-ivoire/75 mt-0.5">Chambre double partagée</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. POINTS FORTS & LOGISTIQUE AÉRIENNE -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20 snap-section">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
+              <div>
+                <p class="text-xs uppercase tracking-[0.2em] text-sauge font-semibold">Esprit &amp; Architecture</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-encre mt-1">Pourquoi choisir cette proposition ?</h2>
+              </div>
+              <a href="#section-excursions-${voyageId}" class="text-xs sm:text-sm font-semibold text-terracotta hover:underline">
+                Voir les ${excursionsDuVoyage.length} excursions de ce voyage ↓
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              ${v.pointsForts.map(pf => `
+                <div class="p-6 rounded-3xl bg-creme/70 border border-pierre flex flex-col justify-between">
+                  <div>
+                    <h3 class="font-serif text-2xl font-semibold text-encre">${pf.titre}</h3>
+                    <p class="text-xs sm:text-sm text-ardoise mt-2 leading-relaxed">${pf.texte}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Détail des vols et trajets -->
+            <div class="mt-8 p-6 sm:p-8 rounded-3xl bg-ivoire border border-pierre shadow-sm grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div>
+                <span class="text-[11px] uppercase tracking-wider text-brume font-semibold">Vol Aller depuis Milan</span>
+                <p class="text-sm font-medium text-encre mt-1">${v.transport.aller}</p>
+              </div>
+              <div>
+                <span class="text-[11px] uppercase tracking-wider text-brume font-semibold">Vol court sur place</span>
+                <p class="text-sm font-medium text-encre mt-1">${v.transport.interieur}</p>
+              </div>
+              <div>
+                <span class="text-[11px] uppercase tracking-wider text-brume font-semibold">Vol Retour vers Milan</span>
+                <p class="text-sm font-medium text-encre mt-1">${v.transport.retour}</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. ÉTAPES EN GRAND FORMAT + CHOIX D'HÔTELS / CROISIÈRES INTERACTIF -->
+          <section class="bg-creme/55 border-y border-pierre/80 py-14 sm:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+              <div class="max-w-3xl mb-12">
+                <p class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold">Défilement étape par étape</p>
+                <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-encre mt-1">
+                  Les étapes &amp; le choix de vos hébergements
+                </h2>
+                <p class="text-sm text-ardoise mt-2">
+                  Cliquez sur l'hébergement ou la croisière que vous préférez à chaque étape : le budget total du voyage se met à jour automatiquement.
+                </p>
+              </div>
+
+              <div class="space-y-16 sm:space-y-24">
+                ${v.etapes.map((etape, idx) => genererBlocEtape(voyageId, etape, idx)).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. EXCURSIONS & VISITES DU VOYAGE (VISIBLES DANS CHAQUE PROPOSITION + COCHABLES) -->
+          <section id="section-excursions-${voyageId}" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20 snap-section">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+              <div>
+                <p class="text-xs uppercase tracking-[0.2em] text-sauge font-semibold">Activités &amp; Découvertes incluses dans ce voyage</p>
+                <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-encre mt-1">
+                  Excursions, gastronomie &amp; moments détente
+                </h2>
+                <p class="text-sm text-ardoise mt-2 max-w-2xl">
+                  Cochez les activités payantes que vous souhaitez intégrer à l'estimation budgétaire de ce voyage. Les balades et accès libres sont à 0 €.
+                </p>
+              </div>
+              <button
+                type="button"
+                onclick="naviguer('excursions')"
+                class="px-4 py-2.5 rounded-full border border-pierre bg-creme hover:bg-pierre text-xs font-semibold text-encre transition cursor-pointer self-start"
+              >
+                Ouvrir le catalogue complet (30 idées) →
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${excursionsDuVoyage.map(exc => genererCarteExcursion(exc, voyageId)).join('')}
+            </div>
+          </section>
+
+          <!-- 5. PROGRAMME JOUR PAR JOUR (J1 À J15) -->
+          <section class="bg-encre text-ivoire py-14 sm:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+              <div class="max-w-3xl mb-10">
+                <p class="text-xs uppercase tracking-[0.2em] text-orDoux font-semibold">Calendrier indicatif Avril 2028</p>
+                <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-ivoire mt-1">Déroulé jour par jour</h2>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${v.programmeJours.map(pj => `
+                  <div class="p-5 rounded-2xl bg-white/6 border border-white/10">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-serif text-xl font-semibold text-orDoux">${pj.jour}</span>
+                      <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-[11px] font-medium text-ivoire/85">${pj.base}</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-ivoire/90 mt-2.5"><strong class="text-ivoire">Matin :</strong> ${pj.matin}</p>
+                    <p class="text-xs sm:text-sm text-ivoire/80 mt-1.5"><strong class="text-ivoire">Après-midi &amp; Soir :</strong> ${pj.soir}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- 6. SYNTHÈSE BUDGÉTAIRE DYNAMIQUE DU VOYAGE + CONSEILS PRATIQUES -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <!-- Récapitulatif budgétaire dynamique -->
+              <div class="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-creme/80 border border-pierre">
+                <p class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold">Estimation personnalisée</p>
+                <h3 class="font-serif text-3xl font-semibold text-encre mt-1">Décomposition du budget (${budget.nb} voyageurs)</h3>
+
+                <div class="mt-5 flex flex-wrap items-center gap-4 text-xs">
+                  <label class="flex items-center gap-2 bg-ivoire px-3 py-2 rounded-xl border border-pierre">
+                    <span class="font-medium text-ardoise">Voyageurs :</span>
+                    <input
+                      type="number"
+                      min="1"
+                      max="20"
+                      value="${budget.nb}"
+                      onchange="majParametreBudget('nbVoyageurs', this.value)"
+                      class="w-14 font-semibold text-encre bg-transparent focus:outline-none"
+                    />
+                  </label>
+                  <label class="flex items-center gap-2 bg-ivoire px-3 py-2 rounded-xl border border-pierre">
+                    <span class="font-medium text-ardoise">Voiture A/R Milan (total) :</span>
+                    <input
+                      type="number"
+                      min="0"
+                      max="1000"
+                      value="${ETAT.coutVoitureMilanTotal}"
+                      onchange="majParametreBudget('coutVoitureMilanTotal', this.value)"
+                      class="w-16 font-semibold text-encre bg-transparent focus:outline-none"
+                    />
+                    <span class="text-brume">€</span>
+                  </label>
+                  <label class="flex items-center gap-2 bg-ivoire px-3 py-2 rounded-xl border border-pierre cursor-pointer">
+                    <input
+                      type="checkbox"
+                      ${ETAT.inclureRepas ? 'checked' : ''}
+                      onchange="majParametreBudget('inclureRepas', this.checked)"
+                      class="accent-sauge"
+                    />
+                    <span class="font-medium text-ardoise">Inclure estimation repas (+${v.transport.repasEstimes} €)</span>
+                  </label>
+                </div>
+
+                <div class="mt-6 divide-y divide-pierre text-sm">
+                  <div class="py-2.5 flex justify-between">
+                    <span class="text-ardoise">Vols internationaux Milan ↔ Asie</span>
+                    <span class="font-semibold text-encre">${budget.volsIntl} € / pers.</span>
+                  </div>
+                  <div class="py-2.5 flex justify-between">
+                    <span class="text-ardoise">Vol intérieur / régional (1 vol)</span>
+                    <span class="font-semibold text-encre">${budget.volInterieur} € / pers.</span>
+                  </div>
+                  ${budget.detailsEtapes.map(de => `
+                    <div class="py-2.5 flex justify-between gap-4">
+                      <div>
+                        <p class="font-medium text-encre">${de.nom}</p>
+                        <p class="text-xs text-brume">${de.etape} • ${de.note}</p>
+                      </div>
+                      <span class="font-semibold text-encre shrink-0">${de.coutPers} € / pers.</span>
+                    </div>
+                  `).join('')}
+                  <div class="py-2.5 flex justify-between">
+                    <span class="text-ardoise">Transferts privés locaux${voyageId === 'voyage2' ? ' + e-Visa + Pass Angkor 1j' : ' (Visa 0 €)'}</span>
+                    <span class="font-semibold text-encre">${budget.transfertsVisas} € / pers.</span>
+                  </div>
+                  <div class="py-2.5 flex justify-between">
+                    <span class="text-ardoise">Accès Milan A/R (Fréjus + autoroute + parking partagés à ${budget.nb})</span>
+                    <span class="font-semibold text-encre">${budget.partMilan} € / pers.</span>
+                  </div>
+                  <div class="py-2.5 flex justify-between">
+                    <span class="text-ardoise">Excursions sélectionnées (${budget.detailsExcursions.length})</span>
+                    <span class="font-semibold text-saugeFonce">+ ${budget.totalExcursionsPers} € / pers.</span>
+                  </div>
+                  ${ETAT.inclureRepas ? `
+                    <div class="py-2.5 flex justify-between">
+                      <span class="text-ardoise">Estimation repas sur place</span>
+                      <span class="font-semibold text-encre">+ ${budget.repasPers} € / pers.</span>
+                    </div>
+                  ` : ''}
+                </div>
+
+                <div class="mt-4 pt-4 border-t-2 border-encre flex flex-wrap items-baseline justify-between gap-2">
+                  <div>
+                    <p class="text-xs uppercase tracking-wider text-ardoise font-semibold">Total estimé par personne</p>
+                    <p class="text-xs text-brume">Total groupe (${budget.nb} pers.) : ${budget.totalGroupe.toLocaleString('fr-FR')} €</p>
+                  </div>
+                  <p class="font-serif text-4xl font-semibold text-encre">${budget.totalPers.toLocaleString('fr-FR')} €</p>
+                </div>
+              </div>
+
+              <!-- Conseils pratiques & Bascule -->
+              <div class="lg:col-span-5 space-y-6">
+                <div class="p-6 sm:p-8 rounded-3xl bg-ivoire border border-pierre">
+                  <p class="text-xs uppercase tracking-[0.2em] text-sauge font-semibold">Conseils d'expert</p>
+                  <h3 class="font-serif text-2xl font-semibold text-encre mt-1">À retenir pour ce voyage</h3>
+                  <ul class="mt-4 space-y-3 text-xs sm:text-sm text-ardoise leading-relaxed">
+                    ${v.conseils.map(c => `<li class="flex gap-2.5"><span class="text-sauge font-bold">•</span><span>${c}</span></li>`).join('')}
+                  </ul>
+                </div>
+
+                <div class="p-6 rounded-3xl bg-creme border border-pierre flex flex-col gap-3">
+                  <p class="font-serif text-2xl font-semibold text-encre">Comparer avec l'autre option ?</p>
+                  <div class="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onclick="naviguer('${autreVoyageId}')"
+                      class="px-4 py-2.5 rounded-full bg-encre hover:bg-saugeFonce text-xs font-semibold text-ivoire transition cursor-pointer"
+                    >
+                      ${autreLabel}
+                    </button>
+                    <button
+                      type="button"
+                      onclick="naviguer('comparatif')"
+                      class="px-4 py-2.5 rounded-full border border-pierre bg-ivoire hover:bg-creme text-xs font-semibold text-encre transition cursor-pointer"
+                    >
+                      Voir le tableau comparatif &amp; voter
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    /**
+     * GÉNÉRATION D'UN BLOC ÉTAPE AVEC SÉLECTEUR D'HÔTELS OU DE CROISIÈRE
+     */
+    function genererBlocEtape(voyageId, etape, idx) {
+      const inverse = idx % 2 === 1;
+      const optionsChoix = etape.isCroisiere
+        ? CROISIERES_LAN_HA
+        : HEBERGEMENTS.filter(h => h.options.includes(voyageId) && h.etapeKey === etape.key);
+
+      const idActif = etape.isCroisiere
+        ? ETAT.croisiereChoisie
+        : (ETAT.hotelsChoisis[voyageId][etape.key] || etape.defaultHotelId);
+
+      return `
+        <article class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start snap-section">
+          <!-- Visuel grand format -->
+          <div class="lg:col-span-6 ${inverse ? 'lg:order-2' : ''}">
+            <div class="relative rounded-3xl overflow-hidden shadow-editorial border border-pierre aspect-[4/3] bg-pierre/40">
+              <img
+                src="${getPhoto(etape.photoKey)}"
+                alt="${etape.lieu}"
+                onerror="fallbackImg(this, '${etape.photoKey}', '${etape.key}')"
+                class="w-full h-full object-cover"
+              />
+              <button
+                type="button"
+                onclick="ouvrirModaleImage('${etape.photoKey}')"
+                class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-encre/75 hover:bg-encre text-ivoire text-xs font-medium backdrop-blur-md border border-white/20 transition cursor-pointer"
+              >
+                Changer la photo
+              </button>
+            </div>
+          </div>
+
+          <!-- Texte + Sélecteur interactif d'hébergements -->
+          <div class="lg:col-span-6 ${inverse ? 'lg:order-1' : ''}">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full bg-sauge/15 text-saugeFonce text-xs font-semibold">${etape.numero}</span>
+              <span class="px-3 py-1 rounded-full bg-ivoire border border-pierre text-xs text-ardoise">${etape.meteo}</span>
+            </div>
+            <h3 class="font-serif text-3xl sm:text-4xl font-semibold text-encre mt-3">${etape.lieu}</h3>
+            <p class="text-sm sm:text-base text-ardoise mt-3 leading-relaxed">${etape.description}</p>
+
+            <!-- Liste des hôtels / croisières au choix -->
+            <div class="mt-6 space-y-3">
+              <p class="text-xs uppercase tracking-wider font-semibold text-encre">
+                ${etape.isCroisiere ? 'Choisir la jonque 5★ (2 nuits pension complète) :' : `Choisir l'hébergement (${etape.nuits} nuits) :`}
+              </p>
+
+              ${optionsChoix.map(item => {
+                const estChoisi = item.id === idActif;
+                const badgeClass = item.repere === 'Pépite méconnue'
+                  ? 'bg-terracotta/15 text-terracottaFonce'
+                  : item.repere === 'Option économique'
+                    ? 'bg-amber-500/15 text-amber-800'
+                    : 'bg-sauge/15 text-saugeFonce';
+
+                return `
+                  <div
+                    onclick="${etape.isCroisiere ? `choisirCroisiere('${item.id}')` : `choisirHotel('${voyageId}', '${etape.key}', '${item.id}')`}"
+                    class="p-4 rounded-2xl border transition cursor-pointer ${estChoisi ? 'bg-ivoire border-sauge ring-2 ring-sauge/20 shadow-sm' : 'bg-ivoire/70 border-pierre hover:border-ardoise/40'}"
+                  >
+                    <div class="flex flex-wrap items-start justify-between gap-2">
+                      <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                          <span class="inline-block w-3.5 h-3.5 rounded-full border ${estChoisi ? 'bg-sauge border-sauge' : 'border-ardoise'}"></span>
+                          <h4 class="font-serif text-xl font-semibold text-encre">${item.nom}</h4>
+                          <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${badgeClass}">${item.repere}</span>
+                        </div>
+                        <p class="text-xs text-brume mt-0.5">${etape.isCroisiere ? item.duree : `${item.standing} • ${item.piscineSpa}`}</p>
+                      </div>
+                      <div class="text-right">
+                        <p class="font-semibold text-sm text-encre">${item.prixPers} € <span class="text-xs font-normal text-brume">/ pers.${etape.isCroisiere ? '' : ' / nuit'}</span></p>
+                        <p class="text-[11px] text-brume">${item.prixDouble} € chambre / cabine</p>
+                      </div>
+                    </div>
+
+                    <p class="text-xs text-ardoise mt-2 italic">« ${etape.isCroisiere ? item.vigilance : item.conseil} »</p>
+
+                    ${!etape.isCroisiere ? `
+                      <div class="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+                        <div class="text-saugeFonce">${item.plus.slice(0, 2).map(p => `+ ${p}`).join('<br/>')}</div>
+                        <div class="text-terracottaFonce">${item.moins.map(m => `- ${m}`).join('<br/>')}</div>
+                      </div>
+                    ` : `
+                      <p class="text-[11px] text-ardoise mt-2">${item.programme}</p>
+                    `}
+
+                    <!-- Liens externes : Site officiel / Booking, Photos, Vidéo YouTube, Carte -->
+                    <div class="mt-3 pt-2.5 border-t border-pierre/60 flex flex-wrap gap-2 text-[11px]" onclick="event.stopPropagation()">
+                      <a href="${item.liens.officiel}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-creme hover:bg-pierre text-encre font-medium">
+                        Site / Fiche ↗
+                      </a>
+                      <a href="${item.liens.photos}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-creme hover:bg-pierre text-encre font-medium">
+                        Photos ↗
+                      </a>
+                      <a href="${item.liens.video}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-creme hover:bg-pierre text-encre font-medium">
+                        Vidéo YouTube ↗
+                      </a>
+                      <a href="${item.liens.carte}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-creme hover:bg-pierre text-encre font-medium">
+                        Google Maps ↗
+                      </a>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    /**
+     * CARTE D'UNE EXCURSION / VISITE (utilisée dans chaque voyage et dans le catalogue global)
+     */
+    function genererCarteExcursion(exc, voyageContexte = null) {
+      const targetVoyage = voyageContexte || (exc.voyages.includes('voyage1') ? 'voyage1' : 'voyage2');
+      const estCochee = (ETAT.excursionsSelectionnees[targetVoyage] || []).includes(exc.id);
+      const badgeRepere = exc.repere === 'Pépite méconnue'
+        ? 'bg-terracotta text-ivoire'
+        : 'bg-encre/80 text-ivoire';
+
+      return `
+        <div class="rounded-3xl bg-ivoire border ${estCochee ? 'border-sauge ring-2 ring-sauge/20' : 'border-pierre'} overflow-hidden flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="relative h-48 bg-pierre/40 overflow-hidden">
+              <img
+                src="${getPhoto(exc.photoKey)}"
+                alt="${exc.titre}"
+                onerror="fallbackImg(this, '${exc.photoKey}', '${exc.id}')"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-semibold ${badgeRepere}">${exc.repere}</span>
+                <span class="px-2.5 py-1 rounded-full bg-ivoire/95 text-encre text-[10px] font-semibold">${exc.zone}</span>
+              </div>
+              <span class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-encre/85 text-ivoire text-xs font-semibold">
+                ${exc.tarifPers === 0 ? 'Inclus / Libre (0 €)' : `~${exc.tarifPers} € / pers.`}
+              </span>
+            </div>
+
+            <div class="p-5">
+              <div class="flex items-center justify-between text-[11px] text-brume font-medium">
+                <span>${exc.type}</span>
+                <span>${exc.duree}</span>
+              </div>
+              <h3 class="font-serif text-xl font-semibold text-encre mt-1 leading-snug">${exc.titre}</h3>
+              <p class="text-xs text-ardoise mt-2 leading-relaxed">${exc.accroche}</p>
+
+              <div class="mt-3 p-3 rounded-2xl bg-creme/70 text-[11px] text-ardoise space-y-1">
+                <p><strong class="text-encre">Accès :</strong> ${exc.acces}</p>
+                <p><strong class="text-encre">Rythme :</strong> ${exc.creneauEffort}</p>
+                <p><strong class="text-encre">Conseil :</strong> ${exc.conseil}</p>
+              </div>
+
+              <div class="mt-2.5 text-[11px] text-brume">
+                <p><strong class="text-ardoise">Enchaînement 1 :</strong> ${exc.enchainement1}</p>
+                <p><strong class="text-ardoise">Enchaînement 2 :</strong> ${exc.enchainement2}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-5 pb-5 pt-3 border-t border-pierre/60 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-1.5 text-[11px]">
+              <a href="${exc.liens.photos}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-creme hover:bg-pierre text-encre font-medium">Photos ↗</a>
+              <a href="${exc.liens.video}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-creme hover:bg-pierre text-encre font-medium">Vidéo ↗</a>
+              <a href="${exc.liens.carte}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-creme hover:bg-pierre text-encre font-medium">Carte ↗</a>
+            </div>
+
+            ${voyageContexte ? `
+              <button
+                type="button"
+                onclick="basculerExcursion('${voyageContexte}', '${exc.id}')"
+                class="px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${estCochee ? 'bg-sauge text-ivoire' : 'bg-creme hover:bg-pierre text-encre'}"
+              >
+                ${estCochee ? '✓ Retenue' : '+ Ajouter au budget'}
+              </button>
+            ` : `
+              <div class="flex gap-1">
+                ${exc.voyages.map(vid => {
+                  const actif = (ETAT.excursionsSelectionnees[vid] || []).includes(exc.id);
+                  const nomCourt = vid === 'voyage1' ? 'V1' : 'V2';
+                  return `
+                    <button
+                      type="button"
+                      onclick="basculerExcursion('${vid}', '${exc.id}')"
+                      class="px-2.5 py-1 rounded-full text-[11px] font-semibold transition cursor-pointer ${actif ? 'bg-sauge text-ivoire' : 'bg-creme hover:bg-pierre text-encre'}"
+                    >
+                      ${actif ? `✓ ${nomCourt}` : `+ ${nomCourt}`}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * VUE 4 : CATALOGUE DÉDIÉ DES 30 EXCURSIONS & VISITES (À PART)
+     */
+    function genererCatalogueExcursions() {
+      const zones = ['toutes', 'Hanoï', 'Baie de Lan Hạ', 'Hội An', 'Đà Nẵng', 'Siem Reap / Angkor'];
+      const filtrees = EXCURSIONS.filter(exc => {
+        if (ETAT.filtreExcursionsVoyage !== 'tous' && !exc.voyages.includes(ETAT.filtreExcursionsVoyage)) return false;
+        if (ETAT.filtreExcursionsZone !== 'toutes' && exc.zone !== ETAT.filtreExcursionsZone) return false;
+        if (ETAT.filtreExcursionsRepere !== 'tous' && exc.repere !== ETAT.filtreExcursionsRepere) return false;
+        return true;
+      });
+
+      return `
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16 anim-entree">
+          <div class="max-w-3xl">
+            <p class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold">Catalogue complet • 30 idées sélectionnées</p>
+            <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-encre mt-1">
+              Toutes les excursions, visites &amp; plaisirs gourmands
+            </h1>
+            <p class="text-sm sm:text-base text-ardoise mt-3">
+              Filtrez par voyage, par destination ou par style (« Fondamental » vs « Pépite méconnue »), consultez les enchaînements conseillés et ajoutez vos envies directement au budget du Voyage 1 ou du Voyage 2.
+            </p>
+          </div>
+
+          <!-- Barre de filtres -->
+          <div class="mt-8 p-5 rounded-3xl bg-creme/80 border border-pierre flex flex-wrap items-center gap-4">
+            <div>
+              <label class="block text-[10px] uppercase tracking-wider font-semibold text-brume mb-1">Proposition</label>
+              <select onchange="majFiltreExcursions('filtreExcursionsVoyage', this.value)" class="px-3.5 py-2 rounded-xl bg-ivoire border border-pierre text-xs font-medium text-encre">
+                <option value="tous" ${ETAT.filtreExcursionsVoyage === 'tous' ? 'selected' : ''}>Tous les voyages (30)</option>
+                <option value="voyage1" ${ETAT.filtreExcursionsVoyage === 'voyage1' ? 'selected' : ''}>Voyage 1 : 100% Vietnam</option>
+                <option value="voyage2" ${ETAT.filtreExcursionsVoyage === 'voyage2' ? 'selected' : ''}>Voyage 2 : Vietnam &amp; Cambodge</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-[10px] uppercase tracking-wider font-semibold text-brume mb-1">Destination</label>
+              <select onchange="majFiltreExcursions('filtreExcursionsZone', this.value)" class="px-3.5 py-2 rounded-xl bg-ivoire border border-pierre text-xs font-medium text-encre">
+                ${zones.map(z => `<option value="${z}" ${ETAT.filtreExcursionsZone === z ? 'selected' : ''}>${z === 'toutes' ? 'Toutes les destinations' : z}</option>`).join('')}
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-[10px] uppercase tracking-wider font-semibold text-brume mb-1">Repère visuel</label>
+              <select onchange="majFiltreExcursions('filtreExcursionsRepere', this.value)" class="px-3.5 py-2 rounded-xl bg-ivoire border border-pierre text-xs font-medium text-encre">
+                <option value="tous" ${ETAT.filtreExcursionsRepere === 'tous' ? 'selected' : ''}>Tous les repères</option>
+                <option value="Fondamental" ${ETAT.filtreExcursionsRepere === 'Fondamental' ? 'selected' : ''}>Fondamental</option>
+                <option value="Pépite méconnue" ${ETAT.filtreExcursionsRepere === 'Pépite méconnue' ? 'selected' : ''}>Pépite méconnue</option>
+              </select>
+            </div>
+
+            <div class="ml-auto text-xs font-semibold text-ardoise">
+              ${filtrees.length} activité(s) affichée(s)
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+            ${filtrees.map(exc => genererCarteExcursion(exc, null)).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    /**
+     * VUE 5 : COMPARATIF DYNAMIQUE & VOTE DU GROUPE
+     */
+    function genererComparatif() {
+      const b1 = calculerBudgetVoyage('voyage1');
+      const b2 = calculerBudgetVoyage('voyage2');
+      const ecartPers = b2.totalPers - b1.totalPers;
+
+      return `
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16 anim-entree">
+          <div class="max-w-3xl">
+            <p class="text-xs uppercase tracking-[0.2em] text-sauge font-semibold">Arbitrage en temps réel</p>
+            <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-encre mt-1">
+              Comparatif dynamique &amp; Vote de l'équipe
+            </h1>
+            <p class="text-sm sm:text-base text-ardoise mt-3">
+              Les montants ci-dessous reflètent exactement vos choix actuels d'hôtels, de croisière, d'excursions et le partage de la voiture aller-retour vers Milan (${ETAT.coutVoitureMilanTotal} € pour ${b1.nb} voyageurs).
+            </p>
+          </div>
+
+          <!-- Réglages globaux -->
+          <div class="mt-8 p-5 rounded-3xl bg-creme/80 border border-pierre flex flex-wrap items-center gap-4 text-xs">
+            <label class="flex items-center gap-2 bg-ivoire px-4 py-2.5 rounded-2xl border border-pierre">
+              <span class="font-semibold text-encre">Nombre de voyageurs :</span>
+              <input type="number" min="1" max="20" value="${b1.nb}" onchange="majParametreBudget('nbVoyageurs', this.value)" class="w-14 font-bold text-saugeFonce bg-transparent focus:outline-none" />
+            </label>
+            <label class="flex items-center gap-2 bg-ivoire px-4 py-2.5 rounded-2xl border border-pierre">
+              <span class="font-semibold text-encre">Coût voiture A/R Milan (autoroute + tunnel + parking) :</span>
+              <input type="number" min="0" max="1000" value="${ETAT.coutVoitureMilanTotal}" onchange="majParametreBudget('coutVoitureMilanTotal', this.value)" class="w-16 font-bold text-saugeFonce bg-transparent focus:outline-none" />
+              <span>€ (soit ${b1.partMilan} € / pers.)</span>
+            </label>
+            <label class="flex items-center gap-2 bg-ivoire px-4 py-2.5 rounded-2xl border border-pierre cursor-pointer">
+              <input type="checkbox" ${ETAT.inclureRepas ? 'checked' : ''} onchange="majParametreBudget('inclureRepas', this.checked)" class="accent-sauge" />
+              <span class="font-semibold text-encre">Inclure l'estimation des repas sur place</span>
+            </label>
+          </div>
+
+          <!-- Cartes de synthèse dynamique côte à côte -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8">
+            <!-- Carte Voyage 1 -->
+            <div class="p-6 sm:p-8 rounded-3xl bg-ivoire border border-pierre shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-3 py-1 rounded-full bg-sauge/15 text-saugeFonce text-xs font-semibold">Voyage 1 • 100% Vietnam</span>
+                  <button type="button" onclick="naviguer('voyage1')" class="text-xs font-semibold text-saugeFonce underline cursor-pointer">Modifier les choix →</button>
+                </div>
+                <h2 class="font-serif text-3xl font-semibold text-encre mt-3">Hanoï • Lan Hạ • Hội An • Đà Nẵng</h2>
+
+                <div class="mt-5 p-4 rounded-2xl bg-creme/70 flex items-baseline justify-between">
+                  <div>
+                    <p class="text-xs uppercase tracking-wider text-ardoise font-semibold">Total estimé / pers.</p>
+                    <p class="text-[11px] text-brume">Base fixe : ${b1.socleFixePers} € + Excursions : ${b1.totalExcursionsPers} €${ETAT.inclureRepas ? ` + Repas : ${b1.repasPers} €` : ''}</p>
+                  </div>
+                  <p class="font-serif text-4xl font-semibold text-encre">${b1.totalPers.toLocaleString('fr-FR')} €</p>
+                </div>
+
+                <ul class="mt-4 space-y-2 text-xs text-ardoise">
+                  ${b1.detailsEtapes.map(d => `<li>• <strong>${d.nom}</strong> (${d.nuits} nuits) — ${d.coutPers} € / pers.</li>`).join('')}
+                  <li>• Vols Etihad Airways (750 €) + Vol intérieur (80 €) + Transferts (45 €) + Milan (${b1.partMilan} €)</li>
+                </ul>
+              </div>
+
+              <div class="mt-6 pt-4 border-t border-pierre flex items-center justify-between">
+                <span class="text-xs font-medium text-ardoise">Votes équipe : <strong class="text-encre">${ETAT.votes.voyage1}</strong></span>
+                <button
+                  type="button"
+                  onclick="voterPour('voyage1')"
+                  class="px-5 py-2 rounded-full text-xs font-semibold transition cursor-pointer ${ETAT.monVote === 'voyage1' ? 'bg-sauge text-ivoire' : 'bg-creme hover:bg-pierre text-encre'}"
+                >
+                  ${ETAT.monVote === 'voyage1' ? '✓ Mon vote (Voyage 1)' : 'Voter pour Voyage 1'}
+                </button>
+              </div>
+            </div>
+
+            <!-- Carte Voyage 2 -->
+            <div class="p-6 sm:p-8 rounded-3xl bg-ivoire border border-pierre shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-3 py-1 rounded-full bg-terracotta/15 text-terracottaFonce text-xs font-semibold">Voyage 2 • Vietnam &amp; Cambodge</span>
+                  <button type="button" onclick="naviguer('voyage2')" class="text-xs font-semibold text-terracottaFonce underline cursor-pointer">Modifier les choix →</button>
+                </div>
+                <h2 class="font-serif text-3xl font-semibold text-encre mt-3">Hội An • Đà Nẵng • Siem Reap &amp; Angkor</h2>
+
+                <div class="mt-5 p-4 rounded-2xl bg-creme/70 flex items-baseline justify-between">
+                  <div>
+                    <p class="text-xs uppercase tracking-wider text-ardoise font-semibold">Total estimé / pers.</p>
+                    <p class="text-[11px] text-brume">Base fixe : ${b2.socleFixePers} € + Excursions : ${b2.totalExcursionsPers} €${ETAT.inclureRepas ? ` + Repas : ${b2.repasPers} €` : ''}</p>
+                  </div>
+                  <p class="font-serif text-4xl font-semibold text-encre">${b2.totalPers.toLocaleString('fr-FR')} €</p>
+                </div>
+
+                <ul class="mt-4 space-y-2 text-xs text-ardoise">
+                  ${b2.detailsEtapes.map(d => `<li>• <strong>${d.nom}</strong> (${d.nuits} nuits) — ${d.coutPers} € / pers.</li>`).join('')}
+                  <li>• Vols Singapore Airlines (980 €) + Vol Air Cambodia (125 €) + Transferts/Visa/Pass Angkor (110 €) + Milan (${b2.partMilan} €)</li>
+                </ul>
+              </div>
+
+              <div class="mt-6 pt-4 border-t border-pierre flex items-center justify-between">
+                <span class="text-xs font-medium text-ardoise">Votes équipe : <strong class="text-encre">${ETAT.votes.voyage2}</strong></span>
+                <button
+                  type="button"
+                  onclick="voterPour('voyage2')"
+                  class="px-5 py-2 rounded-full text-xs font-semibold transition cursor-pointer ${ETAT.monVote === 'voyage2' ? 'bg-terracotta text-ivoire' : 'bg-creme hover:bg-pierre text-encre'}"
+                >
+                  ${ETAT.monVote === 'voyage2' ? '✓ Mon vote (Voyage 2)' : 'Voter pour Voyage 2'}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tableau comparatif critère par critère -->
+          <div class="mt-10 rounded-3xl bg-ivoire border border-pierre overflow-hidden shadow-sm">
+            <div class="p-6 border-b border-pierre flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-serif text-2xl font-semibold text-encre">Comparaison détaillée</h3>
+              <span class="text-xs font-semibold px-3 py-1 rounded-full bg-creme text-encre">
+                Écart actuel (Voyage 2 − Voyage 1) : ${ecartPers >= 0 ? `+${ecartPers}` : ecartPers} € / pers.
+              </span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs sm:text-sm">
+                <thead class="bg-creme/70 text-encre font-semibold">
+                  <tr>
+                    <th class="p-4">Critère</th>
+                    <th class="p-4">Voyage 1 : 100% Vietnam</th>
+                    <th class="p-4">Voyage 2 : Vietnam &amp; Cambodge</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-pierre text-ardoise">
+                  <tr>
+                    <td class="p-4 font-semibold text-encre">Vols internationaux</td>
+                    <td class="p-4">Etihad Airways via Abu Dhabi (~750 € A/R, ~14h50 / ~15h25)</td>
+                    <td class="p-4">Singapore Airlines via Singapour (~980 € multi-destinations, ~17h)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-4 font-semibold text-encre">Découpage des 12 nuits</td>
+                    <td class="p-4">2n Hanoï + 2n Croisière Lan Hạ 5★ + 4n Hội An + 4n Đà Nẵng</td>
+                    <td class="p-4">4n Hội An + 4n Đà Nẵng + 4n Siem Reap / Angkor</td>
+                  </tr>
+                  <tr>
+                    <td class="p-4 font-semibold text-encre">Météo en avril</td>
+                    <td class="p-4">21–27 °C au Nord (doux) • 28–31 °C au Centre (sec, mer chaude)</td>
+                    <td class="p-4">28–31 °C au Centre Vietnam • 36–40 °C à Siem Reap (visites 6h30–11h)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-4 font-semibold text-encre">Formalités Visa</td>
+                    <td class="p-4">Exemption de visa Vietnam (0 €)</td>
+                    <td class="p-4">Vietnam 0 € + e-Visa Cambodge (~35 €) + Pass Angkor (37 USD)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-4 font-semibold text-encre">Total estimé / pers.</td>
+                    <td class="p-4 font-bold text-saugeFonce">${b1.totalPers.toLocaleString('fr-FR')} € (${b1.totalGroupe.toLocaleString('fr-FR')} € groupe)</td>
+                    <td class="p-4 font-bold text-terracottaFonce">${b2.totalPers.toLocaleString('fr-FR')} € (${b2.totalGroupe.toLocaleString('fr-FR')} € groupe)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /**
+     * ACTIONS INTERACTIVES (Hôtels, Croisières, Excursions, Budget, Votes, Images)
+     */
+    function choisirHotel(voyageId, etapeKey, hotelId) {
+      ETAT.hotelsChoisis[voyageId][etapeKey] = hotelId;
+      sauvegarderEtat();
+      rendrePage();
+      afficherToast('Hébergement mis à jour dans le calcul du budget.');
+    }
+
+    function choisirCroisiere(croisiereId) {
+      ETAT.croisiereChoisie = croisiereId;
+      sauvegarderEtat();
+      rendrePage();
+      afficherToast('Croisière 5★ mise à jour dans le calcul du budget.');
+    }
+
+    function basculerExcursion(voyageId, excursionId) {
+      const liste = ETAT.excursionsSelectionnees[voyageId] || [];
+      const index = liste.indexOf(excursionId);
+      if (index === -1) {
+        liste.push(excursionId);
+        afficherToast('Activité ajoutée à l\'estimation du voyage.');
+      } else {
+        liste.splice(index, 1);
+        afficherToast('Activité retirée de l\'estimation du voyage.');
+      }
+      ETAT.excursionsSelectionnees[voyageId] = liste;
+      sauvegarderEtat();
+      rendrePage();
+    }
+
+    function majParametreBudget(cle, valeur) {
+      if (cle === 'inclureRepas') {
+        ETAT.inclureRepas = Boolean(valeur);
+      } else {
+        ETAT[cle] = Math.max(0, Number(valeur) || 0);
+      }
+      sauvegarderEtat();
+      rendrePage();
+    }
+
+    function majFiltreExcursions(cle, valeur) {
+      ETAT[cle] = valeur;
+      sauvegarderEtat();
+      rendrePage();
+    }
+
+    function voterPour(voyageId) {
+      if (ETAT.monVote === voyageId) return;
+      if (ETAT.monVote && ETAT.votes[ETAT.monVote] > 0) {
+        ETAT.votes[ETAT.monVote] -= 1;
+      }
+      ETAT.votes[voyageId] = (ETAT.votes[voyageId] || 0) + 1;
+      ETAT.monVote = voyageId;
+      sauvegarderEtat();
+      rendrePage();
+      afficherToast(`Vote enregistré pour ${voyageId === 'voyage1' ? 'le Voyage 1' : 'le Voyage 2'} !`);
+    }
+
+    function ouvrirModaleImage(photoKey) {
+      editionPhotoKey = photoKey;
+      imageUploadEnAttente = null;
+      const modale = document.getElementById('modale-image');
+      const titre = document.getElementById('modale-image-titre');
+      const inputUrl = document.getElementById('input-url-image');
+      const inputFichier = document.getElementById('input-fichier-image');
+      const apercu = document.getElementById('apercu-modale-image');
+
+      if (titre) titre.textContent = NOMS_ZONES_PHOTOS[photoKey] || 'Modifier l\'image';
+      if (inputUrl) inputUrl.value = (ETAT.photosPersonnalisees && ETAT.photosPersonnalisees[photoKey]) || '';
+      if (inputFichier) inputFichier.value = '';
+      if (apercu) apercu.src = getPhoto(photoKey);
+
+      if (modale) {
+        modale.classList.remove('hidden');
+        modale.classList.add('flex');
+      }
+    }
+
+    function fermerModaleImage() {
+      const modale = document.getElementById('modale-image');
+      if (modale) {
+        modale.classList.add('hidden');
+        modale.classList.remove('flex');
+      }
+      editionPhotoKey = null;
+      imageUploadEnAttente = null;
+    }
+
+    function gererUploadImage(event) {
+      const fichier = event.target.files && event.target.files[0];
+      if (!fichier) return;
+      const lecteur = new FileReader();
+      lecteur.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const maxLargeur = 1600;
+          let largeur = img.width;
+          let hauteur = img.height;
+          if (largeur > maxLargeur) {
+            hauteur = Math.round((hauteur * maxLargeur) / largeur);
+            largeur = maxLargeur;
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = largeur;
+          canvas.height = hauteur;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, largeur, hauteur);
+          imageUploadEnAttente = canvas.toDataURL('image/jpeg', 0.85);
+          const apercu = document.getElementById('apercu-modale-image');
+          if (apercu) apercu.src = imageUploadEnAttente;
+          afficherToast('Photo chargée : cliquez sur « Appliquer l\'image ».');
+        };
+        img.src = e.target.result;
+      };
+      lecteur.readAsDataURL(fichier);
+    }
+
+    function validerUrlImage() {
+      if (!editionPhotoKey) return;
+      const inputUrl = document.getElementById('input-url-image');
+      const urlSaisie = inputUrl ? inputUrl.value.trim() : '';
+
+      if (imageUploadEnAttente) {
+        ETAT.photosPersonnalisees[editionPhotoKey] = imageUploadEnAttente;
+        sauvegarderEtat();
+        fermerModaleImage();
+        rendrePage();
+        afficherToast('Photo importée et appliquée !');
+        return;
+      }
+
+      if (!urlSaisie) {
+        afficherToast('Veuillez importer un fichier photo ou saisir un lien URL.');
+        return;
+      }
+
+      if (!/^https?:\/\//i.test(urlSaisie) && !urlSaisie.startsWith('./') && !urlSaisie.startsWith('data:image/')) {
+        afficherToast('Lien invalide : utilisez https://... ou ./images/...');
+        return;
+      }
+
+      ETAT.photosPersonnalisees[editionPhotoKey] = urlSaisie;
+      sauvegarderEtat();
+      fermerModaleImage();
+      rendrePage();
+      afficherToast('Lien image appliqué avec succès !');
+    }
+
+    function reinitialiserImageCourante() {
+      if (!editionPhotoKey) return;
+      delete ETAT.photosPersonnalisees[editionPhotoKey];
+      if (ETAT.localesDesactivees) {
+        delete ETAT.localesDesactivees[editionPhotoKey];
+      }
+      sauvegarderEtat();
+      fermerModaleImage();
+      rendrePage();
+      afficherToast('Image réinitialisée.');
+    }
+
+    function ouvrirModaleHebergement(ouvrir) {
+      const modale = document.getElementById('modale-hebergement');
+      if (!modale) return;
+      if (ouvrir) {
+        modale.classList.remove('hidden');
+        modale.classList.add('flex');
+      } else {
+        modale.classList.add('hidden');
+        modale.classList.remove('flex');
+      }
+    }
+
+    function exporterConfigurationSite() {
+      try {
+        const blob = new Blob([JSON.stringify(ETAT, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'configuration-voyage-asie-2028.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        afficherToast('Configuration téléchargée.');
+      } catch (e) {
+        afficherToast('Impossible d\'exporter la configuration.');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      rendrePage();
+    });
+  </script>
+</body>
+</html>
